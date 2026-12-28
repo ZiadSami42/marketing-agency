@@ -1,0 +1,25 @@
+# Secrets & environment
+.env
+*.key
+
+# Local data stores & raw captures
+data/raw/*
+!data/raw/.gitkeep
+data/curated/*.db
+data/curated/*.db-wal
+data/curated/*.db-shm
+data/quarantine/*
+!data/quarantine/.gitkeep
+
+# Build / static Pages staging
+gh_pages_dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

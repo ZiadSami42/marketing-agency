@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "title": "القائمة المعيارية الشاملة للصورة المثالية للبراند (A-to-Z Ideal Brand Checklist)",
+  "description": "إقصاء جميع الفجوات في هذه القائمة يمثل 100% من الصورة التسويقية والبصرية المثالية التي يمكن للوكالة تقديمها أو الوعد بها.",
+  "pillars": [
+    {
+      "pillar_id": "P1_VISUAL_IDENTITY",
+      "title_ar": "1. الهوية البصرية والتصميم الثابت",
+      "weight": 0.18,
+      "checks": [
+        { "code": "VIS_01_COVER_BANNER", "title_ar": "بانر/غلاف واضح يشرح الخدمة والمكان ورقم التواصل في ثانية", "agency_deliverable": "تصميم Cover Banner احترافي (Affinity MCP)", "owner_role": "Graphic Designer" },
+        { "code": "VIS_02_LOGO_PROFILE", "title_ar": "شعار/صورة بروفايل واضحة ومقروءة على الموبايل بدون قص أو تشويش", "agency_deliverable": "تحسين وتوحيد Profile Avatar + Brand Mark", "owner_role": "Graphic Designer" },
+        { "code": "VIS_03_GRID_CONSISTENCY", "title_ar": "تناسق الألوان والخطوط والـ Grid عبر المنشورات", "agency_deliverable": "بناء Brand Kit + قوالب بوستات موحدة (Affinity MCP)", "owner_role": "Graphic Designer" },
+        { "code": "VIS_04_TEXT_HYGIENE", "title_ar": "توازن بصري نظيف بدون تزاحم نصوص أو ألوان منفّرة", "agency_deliverable": "إعادة هيكلة تخطيطات التصميمات الشهرية", "owner_role": "Graphic Designer" },
+        { "code": "VIS_05_MEDIA_QUALITY", "title_ar": "صور عالية الدقة خالية من العلامات المائية أو الستوك المبتذل", "agency_deliverable": "معالجة بصرية وتوحيد ألوان وتجهيز أصول عالية الجودة", "owner_role": "Graphic Designer" }
+      ]
+    },
+    {
+      "pillar_id": "P2_VIDEO_MOTION_AUDIO",
+      "title_ar": "2. الفيديو والريلز والموشن والصوت",
+      "weight": 0.22,
+      "checks": [
+        { "code": "VID_01_REELS_PRESENCE", "title_ar": "وجود منتظم لفيديوهات ريلز رأسية (9:16) خلال آخر 30 يوماً", "agency_deliverable": "إنتاج باقة ريلز شهرية (Video Pipeline + Remotion)", "owner_role": "Video Designer + AI Pipeline" },
+        { "code": "VID_02_3SEC_HOOK", "title_ar": "خطاف بصري وصوتي قوي في أول 3 ثوانٍ يوقف التمرير", "agency_deliverable": "كتابة Hooks متخصصة + موشن افتتاحي (Cavalry MCP)", "owner_role": "Video Designer + AI" },
+        { "code": "VID_03_AUDIO_MASTERING", "title_ar": "صوت نقي بدون صدى/ضوضاء مع توازن موسيقي احترافي", "agency_deliverable": "هندسة صوت 4 مسارات (EBU R128) أو تعليق صوتي مصري مثبّت", "owner_role": "AI Pipeline" },
+        { "code": "VID_04_ARABIC_CAPTIONS", "title_ar": "ترجمة/نصوص عربية متزامنة مع الكلمة لجمهور الموبايل الصامت", "agency_deliverable": "توليد ومزامنة Captions عربية تلقائياً (Transcribe + Remotion)", "owner_role": "AI Pipeline" },
+        { "code": "VID_05_OFFER_MOTION", "title_ar": "إيقاع مونتاج حيوي مع بطاقات أسعار/عروض متحركة وخاتمة Brand Outro", "agency_deliverable": "قوالب بطاقات عروض وحركة (Cavalry MCP + Premiere XML)", "owner_role": "Video Designer" }
+      ]
+    },
+    {
+      "pillar_id": "P3_ALGORITHMIC_CONTENT",
+      "title_ar": "3. الأداء الخوارزمي وخطة المحتوى",
+      "weight": 0.18,
+      "checks": [
+        { "code": "ALG_01_CONSISTENCY", "title_ar": "انتظام النشر دون انقطاع خوارزمي (أقل من 7 أيام منذ آخر منشور)", "agency_deliverable": "جدولة وخطة نشر منتظمة شهرياً", "owner_role": "AI + Team" },
+        { "code": "ALG_02_REACH_HEALTH", "title_ar": "نسبة مشاهدات صحية مقارنة بعدد المتابعين (VFR أعلى من الحد الميت)", "agency_deliverable": "إعادة إحياء الوصول العضوي بسلسلة ريلز Hooks عالية الاحتفاظ", "owner_role": "Video Designer + AI" },
+        { "code": "ALG_03_ENGAGEMENT", "title_ar": "تفاعل حقيقي (تعليقات ومشاركات) وليس صفحة صامتة", "agency_deliverable": "محتوى تفاعلي (أسئلة شائعة / مقارنات / قصص عملاء)", "owner_role": "AI Strategy + Graphic" },
+        { "code": "ALG_04_CONTENT_MIX", "title_ar": "تنوع ركائز المحتوى (توعية + ثقة/إثبات + عروض) وليس بيعاً جافاً فقط", "agency_deliverable": "مصفوفة محتوى شهرية متوازنة (40% توعية / 30% ثقة / 30% عروض)", "owner_role": "AI Strategy" },
+        { "code": "ALG_05_OMNICHANNEL", "title_ar": "تغطية المنصات الأساسية للجمهور المصري (FB + IG + TikTok + Maps)", "agency_deliverable": "إعادة تدوير وتوزيع نفس الريلز عبر FB/IG/TikTok/YouTube Shorts", "owner_role": "AI Automation" }
+      ]
+    },
+    {
+      "pillar_id": "P4_ADS_AND_FUNNEL",
+      "title_ar": "4. الإعلانات الممولة وقمع التحويل",
+      "weight": 0.18,
+      "checks": [
+        { "code": "FNL_01_ACTIVE_ADS", "title_ar": "تشغيل حملات إعلانية ممولة منتظمة لجذب عملاء جدد", "agency_deliverable": "إعداد وإطلاق إعلانات أداء عالية التحويل", "owner_role": "Strategy + AI" },
+        { "code": "FNL_02_VIDEO_ADS", "title_ar": "اعتماد إعلانات فيديو/ريلز (>= 50% من الإعلانات) بدلاً من الصور الثابتة فقط", "agency_deliverable": "تحويل أقوى العروض إلى 3 نسخ إعلانات فيديو (Hook Variants)", "owner_role": "Video Designer + AI Pipeline" },
+        { "code": "FNL_03_WEBSITE_READY", "title_ar": "موقع إلكتروني أو صفحة هبوط سريعة ومتوافقة مع الموبايل (بدون روابط معطلة)", "agency_deliverable": "بناء/إصلاح Landing Page سريعة للحجز المباشر", "owner_role": "AI Automation Engineer" },
+        { "code": "FNL_04_TRACKING_PIXEL", "title_ar": "تثبيت أدوات القياس وإعادة الاستهداف (Meta Pixel + GA4 / GTM)", "agency_deliverable": "تركيب وضبط Meta Pixel + Events + GA4", "owner_role": "AI Automation Engineer" },
+        { "code": "FNL_05_CLEAR_CTA", "title_ar": "مسار حجز واضح ومباشر (واتساب / نموذج حجز) بدلاً من 'التفاصيل خاص'", "agency_deliverable": "توحيد CTA في البايو والبانر وكل فيديو + رابط واتساب مباشر", "owner_role": "AI + Graphic" }
+      ]
+    },
+    {
+      "pillar_id": "P5_TRUST_AND_PROOF",
+      "title_ar": "5. الثقة والسمعة وتحويل الجمهور",
+      "weight": 0.14,
+      "checks": [
+        { "code": "TRS_01_REVIEWS_LEVERAGE", "title_ar": "استغلال تقييمات جوجل المرتفعة وقصص النجاح داخل التصميمات والريلز", "agency_deliverable": "تصميم سلسلة Social Proof Cards & Video Testimonials", "owner_role": "Graphic + Video" },
+        { "code": "TRS_02_OFFER_CLARITY", "title_ar": "وضوح الخدمات والباقات/الأسعار الاسترشادية دون غموض ينفّر العميل", "agency_deliverable": "تصميم Menu / Price Guide بصري ثابت ومتحرك", "owner_role": "Graphic + Cavalry MCP" },
+        { "code": "TRS_03_COMMENT_CAPTURE", "title_ar": "سرعة الرد على تعليقات السعر والحجز وعدم ترك عملاء ساخنين بلا رد", "agency_deliverable": "إعداد ردود سريعة منظمة وتوجيه فوري لواتساب", "owner_role": "AI Automation" },
+        { "code": "TRS_04_AUTHORITY_FACE", "title_ar": "بناء سلطة ومصداقية المؤسسة/الطبيب (جولات، أجهزة، تعقيم، مشاريع حقيقية)", "agency_deliverable": "قوالب ريلز تثقيفية وإبراز التجهيزات الاحترافية", "owner_role": "Video + AI Pipeline" }
+      ]
+    },
+    {
+      "pillar_id": "P6_COMPETITIVE_EDGE",
+      "title_ar": "6. التموضع التنافسي في السوق المحلي",
+      "weight": 0.10,
+      "checks": [
+        { "code": "CMP_01_PEER_PARITY", "title_ar": "عدم التخلف في الوصول البصري/العضوي أمام أقوى المنافسين في بنها", "agency_deliverable": "خطة تفوّق محتوى مبنية على ثغرات أقوى 3 منافسين محليين", "owner_role": "AI Strategy" },
+        { "code": "CMP_02_UVP_SHARPNESS", "title_ar": "رسالة تميّز فريدة واضحة تفرق البراند عن عشرات المنافسين المتشابهين", "agency_deliverable": "صياغة Positioning & Hook Angles خاصة بالبراند", "owner_role": "AI Strategy + Human Review" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-28",
+  "notes": "التوجيه الهندسي الحقيقي لمجمعين منفصلين: (1) Gemini API بتدوير مفتاحين (GEMINI_API_KEY + GEMINI_API_KEY_2) بناءً على gemini_rate_limits.png، و(2) OpenRouter API (:free catalog الحي = 14 نموذجاً بحد 1000 RPD إجمالاً).",
+  "key_pools": {
+    "gemini": {
+      "env_vars": ["GEMINI_API_KEY", "GEMINI_API_KEY_2"],
+      "strategy": "round_robin_2_keys_with_backoff"
+    },
+    "openrouter": {
+      "env_vars": ["OPENROUTER_API_KEY"],
+      "daily_budget_rpd": 1000,
+      "strategy": "capability_first_fallback_chain"
+    }
+  },
+  "openrouter_free_catalog_live": {
+    "omni_audio_video_image": [
+      { "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "ctx": 256000, "modalities": ["text", "audio", "image", "video"], "features": ["reasoning", "tools"] }
+    ],
+    "video_image_structured": [
+      { "id": "nvidia/nemotron-3.5-super-vl:free", "ctx": 1000000, "modalities": ["text", "image", "video"], "features": ["reasoning", "response_format", "structured_outputs", "tools"] },
+      { "id": "google/gemma-4-31b-it:free", "ctx": 262144, "modalities": ["image", "text", "video"], "features": ["reasoning", "response_format", "tools"] },
+      { "id": "google/gemma-4-26b-a4b-it:free", "ctx": 262144, "modalities": ["image", "text", "video"], "features": ["reasoning", "response_format", "tools"] }
+    ],
+    "image_structured": [
+      { "id": "particle-ai/particle-1:free", "ctx": 1048576, "modalities": ["text", "image"], "features": ["reasoning", "response_format", "structured_outputs", "tools"] }
+    ],
+    "deep_text_reasoning_and_json": [
+      { "id": "nvidia/nemotron-3-ultra-550b-a55b:free", "ctx": 1000000, "modalities": ["text"], "features": ["reasoning", "tools"] },
+      { "id": "z-ai/glm-5.3:free", "ctx": 1048576, "modalities": ["text"], "features": ["reasoning", "response_format", "structured_outputs", "tools"] },
+      { "id": "prime-intellect/intellect-4:free", "ctx": 1048576, "modalities": ["text"], "features": ["reasoning", "response_format", "structured_outputs", "tools"] }
+    ],
+    "fast_text_and_tools": [
+      { "id": "nvidia/nemotron-3.5-lightning:free", "ctx": 1000000, "modalities": ["text"], "features": ["reasoning", "tools"] },
+      { "id": "recursive/flint-v1.1:free", "ctx": 262144, "modalities": ["text"], "features": ["reasoning", "response_format", "tools"] },
+      { "id": "scaledown/toolcall:free", "ctx": 1000000, "modalities": ["text"], "features": ["tools"] },
+      { "id": "liquid/lfm-3-1.7b:free", "ctx": 262144, "modalities": ["text"], "features": ["reasoning", "response_format", "structured_outputs", "tools"] }
+    ]
+  },
+  "zero_quota_avoid": [
+    "gemini-map-grounding",
+    "gemini-3-search-grounding",
+    "gemini-2.5-flash-lite",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gemini-3.1-pro",
+    "gemini-omni-1.2-flash"
+  ],
+  "routes": {
+    "high_volume_classification": {
+      "purpose": "فلترة مئات الأنشطة، تصنيف القطاعات، كشف العلامات المائية والوجوه الأجنبية وتقييمات سريعة",
+      "primary": { "provider": "gemini", "model": "gemini-decision-2", "rpd_2keys": 20000, "rpm_per_key": 200 },
+      "fallback": [
+        { "provider": "gemini", "model": "gemini-decision-1", "rpd_2keys": 20000, "rpm_per_key": 200 },
+        { "provider": "openrouter", "model": "liquid/lfm-3-1.7b:free" }
+      ]
+    },
+    "bulk_text_extraction": {
+      "purpose": "تنظيف نصوص المواقع والكابشنز والتعليقات واستخراج الخدمات والأسعار والشكاوى بكميات ضخمة",
+      "primary": { "provider": "gemini", "model": "gemma-4-31b-it", "rpd_2keys": 28800, "rpm_per_key": 30 },
+      "fallback": [
+        { "provider": "gemini", "model": "gemma-4-26b-it", "rpd_2keys": 28800, "rpm_per_key": 30 },
+        { "provider": "openrouter", "model": "nvidia/nemotron-3.5-lightning:free" },
+        { "provider": "openrouter", "model": "z-ai/glm-5.3:free" }
+      ]
+    },
+    "structured_json_parsing": {
+      "purpose": "تطبيع البيانات في business_dossier.schema.json بضمان Structured Outputs",
+      "primary": { "provider": "gemini", "model": "gemini-3.5-flash-lite", "rpd_2keys": 1000, "rpm_per_key": 15 },
+      "fallback": [
+        { "provider": "gemini", "model": "gemini-3.1-flash-lite", "rpd_2keys": 1000, "rpm_per_key": 15 },
+        { "provider": "openrouter", "model": "z-ai/glm-5.3:free" },
+        { "provider": "openrouter", "model": "prime-intellect/intellect-4:free" }
+      ]
+    },
+    "visual_banner_and_grid_audit": {
+      "purpose": "تحليل لقطات البانر والـ Grid والتعليقات بدقة عالية ومخرجات JSON مهيكلة",
+      "primary": { "provider": "openrouter", "model": "particle-ai/particle-1:free" },
+      "fallback": [
+        { "provider": "openrouter", "model": "nvidia/nemotron-3.5-super-vl:free" },
+        { "provider": "gemini", "model": "gemini-3.5-flash-lite", "rpd_2keys": 1000 },
+        { "provider": "gemini", "model": "gemini-helium", "rpd_2keys": 40 }
+      ]
+    },
+    "video_and_audio_omni_audit": {
+      "purpose": "مشاهدة الريلز والاستماع للصوت مباشرة لتشخيص الصدى والـ Hook والـ Captions",
+      "primary": { "provider": "openrouter", "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" },
+      "fallback": [
+        { "provider": "openrouter", "model": "nvidia/nemotron-3.5-super-vl:free" },
+        { "provider": "gemini", "model": "gemini-helium", "rpd_2keys": 40 },
+        { "provider": "gemini", "model": "gemini-4-hydrogen", "rpd_2keys": 40 },
+        { "provider": "gemini", "model": "gemini-3.8-flash", "rpd_2keys": 40 }
+      ]
+    },
+    "video_audio_transcription": {
+      "purpose": "تفريغ ريلز وإعلانات العملاء والمنافسين بدقة الكلمة لتحليل العرض والـ CTA",
+      "primary": { "provider": "gemini", "model": "gemini-transcribe-1", "rpd_2keys": 600, "rpm_per_key": 30 },
+      "fallback": [
+        { "provider": "gemini", "model": "gemini-3.5-transcribe", "rpd_2keys": 50, "rpm_per_key": 3 }
+      ]
+    },
+    "deep_strategy_and_outreach": {
+      "purpose": "التحليل التنافسي العميق، تحديد الفجوة القاتلة، وصياغة سكريبت 25 ثانية ورسائل الاختراق بالعامية المصرية",
+      "primary": { "provider": "openrouter", "model": "particle-ai/particle-1:free" },
+      "fallback": [
+        { "provider": "openrouter", "model": "nvidia/nemotron-3.5-super-vl:free" },
+        { "provider": "openrouter", "model": "z-ai/glm-5.3:free" },
+        { "provider": "gemini", "model": "gemini-3.5-flash-lite", "rpd_2keys": 1000 },
+        { "provider": "gemini", "model": "gemini-helium", "rpd_2keys": 40 },
+        { "provider": "gemini", "model": "gemini-4-hydrogen", "rpd_2keys": 40 }
+      ]
+    },
+    "search_grounded_discovery": {
+      "purpose": "استبدال Search Grounding (المعطل على المفاتيح الجديدة) بـ OpenStreetMap Overpass API + استيراد CSV من خرائط جوجل، مع استخدام flash-lite لتنظيف وتصنيف النتائج",
+      "primary": { "provider": "gemini", "model": "gemini-3.5-flash-lite", "rpd_2keys": 1000 },
+      "fallback": [
+        { "provider": "openrouter", "model": "particle-ai/particle-1:free" }
+      ]
+    },
+    "semantic_indexing_and_clustering": {
+      "purpose": "تجميع الفجوات المتكررة دلالياً، منع تكرار العملاء، وربط العميل بأقرب قالب في الترسانة",
+      "primary": { "provider": "gemini", "model": "gemini-embedding-2", "rpd_2keys": 2000, "rpm_per_key": 100 },
+      "fallback": [
+        { "provider": "gemini", "model": "gemini-embedding-1", "rpd_2keys": 2000, "rpm_per_key": 100 }
+      ]
+    }
+  }
+}
