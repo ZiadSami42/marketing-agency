@@ -9,6 +9,11 @@
 | [02_OPERATIONAL_PIPELINE.md](file:///home/ubuntu/projects/marketing-agency/docs/02_OPERATIONAL_PIPELINE.md) | **Pipeline عمليات الشركة** (المراحل الخمس التراكمية) وهيكل الملفات والبيانات، دون افتراضات مسبقة جامدة (`Oneshot`). | عند الانتقال لمرحلة جديدة أو توسيع مسار تشغيلي. |
 | [03_TOOLS_AND_MODELS_RADAR.md](file:///home/ubuntu/projects/marketing-agency/docs/03_TOOLS_AND_MODELS_RADAR.md) | رادار الأدوات ومصادر البيانات والنماذج (`Verified` / `Experimental` / `Deprecated`). | فور اختبار أي أداة أو مصدر بيانات أو نموذج جديد. |
 | [04_DISCOVERY_LOG.md](file:///home/ubuntu/projects/marketing-agency/docs/04_DISCOVERY_LOG.md) | سجل التجربة والخطأ والاكتشافات الحقيقية من السوق والتشغيل التقني. | بعد كل تجربة أو دفعة جمع/تشخيص حقيقية. |
+| [05_SERVICE_CATALOG_AND_LADDER.md](file:///home/ubuntu/projects/marketing-agency/docs/05_SERVICE_CATALOG_AND_LADDER.md) | تفكيك الخدمات إلى 20 مهمة ذرية، نسب الأتمتة، المجهود البشري، وسُلّم الباقات المتدرج (تمهيد المرحلة 3). | عند معايرة وقت التنفيذ الفعلي أو تسعير باقة بعد التجربة. |
+
+## أكاديمية المعرفة التأسيسية (`docs/academy/`)
+المرجع العلمي والعملي الموحّد للفريق (مستقل عن أي أداة):
+- **[docs/academy/README.md](file:///home/ubuntu/projects/marketing-agency/docs/academy/README.md)** — فهرس الأكاديمية (7 أدلة تأسيسية: الهوية البصرية والـ Brand Kit، خوارزميات وسيكولوجية الفيديو، أنواع المحتوى البصري والحِرفة، الميديا بايينج والأقماع والتتبع، استراتيجية المحتوى والتحليل، علم كتابة الإعلانات `Copywriting`، وسيكولوجية التسعير والبيع المباشر `B2B Sales`).
 
 ## المراجع الخام (`docs/reference/`)
 - [وصف مشروع سابق.md](file:///home/ubuntu/projects/marketing-agency/docs/reference/%D9%88%D8%B5%D9%81%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%B3%D8%A7%D8%A8%D9%82.md) — التوثيق الهندسي لمحرك أتمتة الفيديو القائم (`Multi-Brand AI Video Automation Studio`).
