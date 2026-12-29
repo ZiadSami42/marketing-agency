@@ -7,7 +7,7 @@
 
 ## 1. Physical Use Scene & Visual World
 - **Scene:** A three-person agency team (Founder/Engineer, Graphic Designer, Junior Video Designer) reviewing Banha client dossiers on laptops and phones in daylight offices or cafés, and presenting clean visual proof sheets directly to clients.
-- **World:** *Architectural Editorial Workbench* — warm alabaster drafting surface (`#F6F5F0`), crisp white sheets (`#FFFFFF`), cool-stone navigation rail (`#ECEAE3`), deep charcoal ink (`#14171F`), and disciplined Cobalt Ink (`#1D4ED8`) reserved strictly for primary actions, active selections, and focus rings.
+- **World:** *Architectural Editorial Workbench* — cool architectural drafting canvas (`#F3F5F8`), pure white sheets (`#FFFFFF`), slate navigation rail (`#E8EDF3`), deep charcoal ink (`#111827`), and disciplined Cobalt Ink (`#1D4ED8`) reserved strictly for primary actions, active selections, and focus rings.
 - **Explicit Refusals:** No generic dark-mode/neon SaaS chrome, no gradient cards or gradient text, no nested card-in-card boxes, no decorative progress rings, no one-sided accent borders, and zero Unicode emoji standing in for UI icons.
 
 ---
@@ -16,15 +16,15 @@
 
 | Token | Hex | Role |
 | :--- | :--- | :--- |
-| `--bg` | `#F6F5F0` | Primary workspace canvas (Warm Alabaster) |
+| `--bg` | `#F3F5F8` | Primary workspace canvas (Cool Drafting Slate) |
 | `--surface` | `#FFFFFF` | Primary document/sheet surface |
-| `--surface-rail` | `#ECEAE3` | Secondary neutral layer for sidebar rail & toolbars |
-| `--surface-subtle` | `#F1EFE9` | Hover states, table headers, quiet containers |
-| `--border` | `#DDD9CE` | Hairline structural dividers |
-| `--border-strong` | `#C5C0B2` | Interactive control outlines & active dividers |
-| `--ink` | `#14171F` | Primary text (`15.8:1` on `#FFFFFF`) |
-| `--ink-secondary` | `#474E5D` | Body prose, metadata (`7.8:1` on `#FFFFFF`) |
-| `--ink-muted` | `#646B7A` | Captions, timestamps, placeholders (`5.1:1` on `#FFFFFF`) |
+| `--surface-rail` | `#E8EDF3` | Secondary neutral layer for sidebar rail & toolbars |
+| `--surface-subtle` | `#EDF1F6` | Hover states, table headers, quiet containers |
+| `--border` | `#D5DCE6` | Hairline structural dividers |
+| `--border-strong` | `#B7C3D4` | Interactive control outlines & active dividers |
+| `--ink` | `#111827` | Primary text (`16.7:1` on `#FFFFFF`) |
+| `--ink-secondary` | `#3E4859` | Body prose, metadata (`8.9:1` on `#FFFFFF`) |
+| `--ink-muted` | `#5B6577` | Captions, timestamps, placeholders (`5.8:1` on `#FFFFFF`) |
 | `--accent` | `#1D4ED8` | Primary actions, active tab underline, selection, focus ring |
 | `--accent-hover` | `#1E40AF` | Primary action hover |
 | `--accent-tint` | `#EFF4FF` | Active item tint & subtle callout wash |

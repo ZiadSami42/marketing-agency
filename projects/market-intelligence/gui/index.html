@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F5F0;
+      --bg: #F3F5F8;
       --surface: #FFFFFF;
-      --surface-rail: #ECEAE3;
-      --surface-subtle: #F1EFE9;
-      --border: #DDD9CE;
-      --border-strong: #C5C0B2;
-      --ink: #14171F;
-      --ink-secondary: #474E5D;
-      --ink-muted: #646B7A;
+      --surface-rail: #E8EDF3;
+      --surface-subtle: #EDF1F6;
+      --border: #D5DCE6;
+      --border-strong: #B7C3D4;
+      --ink: #111827;
+      --ink-secondary: #3E4859;
+      --ink-muted: #5B6577;
       --accent: #1D4ED8;
       --accent-hover: #1E40AF;
       --accent-tint: #EFF4FF;
@@ -34,11 +34,11 @@
       --unk: #475569;
       --unk-bg: #F1F5F9;
       --unk-border: #CBD5E1;
-      --shadow-sm: 0 1px 2px rgba(20, 23, 31, 0.05);
-      --shadow-md: 0 8px 24px rgba(20, 23, 31, 0.12);
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12);
       --radius: 10px;
       --radius-sm: 7px;
-      --topbar-h: 58px;
+      --topbar-h: 62px;
     }
 
     * { box-sizing: border-box; }
@@ -49,7 +49,7 @@
       font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.9375rem;
       line-height: 1.62;
       font-variant-numeric: tabular-nums;
       caret-color: var(--accent);
@@ -80,7 +80,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.48rem 0.85rem;
+      padding: 0.52rem 0.9rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -135,18 +135,18 @@
       background: var(--ink); color: #FFFFFF;
       display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand-text h1 { margin: 0; font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-    .brand-text span { font-size: 0.74rem; color: var(--ink-muted); display: block; }
+    .brand-text h1 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .brand-text span { font-size: 0.8rem; color: var(--ink-muted); display: block; }
 
     .top-stats { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-    .stat-inline { font-size: 0.78rem; color: var(--ink-muted); display: flex; align-items: baseline; gap: 0.3rem; }
-    .stat-inline strong { font-size: 0.92rem; color: var(--ink); font-weight: 700; }
+    .stat-inline { font-size: 0.8rem; color: var(--ink-muted); display: flex; align-items: baseline; gap: 0.3rem; }
+    .stat-inline strong { font-size: 0.94rem; color: var(--ink); font-weight: 700; }
 
-    .top-nav { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .top-nav { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     .mode-indicator {
       display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.74rem; font-weight: 600; color: var(--ink-secondary);
-      padding: 0.25rem 0.6rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary);
+      padding: 0.4rem 0.75rem; border-radius: 999px;
       background: var(--surface-subtle); border: 1px solid var(--border);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
@@ -155,11 +155,11 @@
 
     .segmented {
       display: inline-flex; background: var(--surface-rail);
-      border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px;
+      border: 1px solid var(--border); border-radius: 9px; padding: 4px; gap: 4px;
     }
     .segmented button {
       border: none; background: transparent; color: var(--ink-secondary);
-      padding: 0.36rem 0.72rem; font-size: 0.8rem; border-radius: 6px;
+      padding: 0.46rem 0.85rem; font-size: 0.82rem; border-radius: 6px;
     }
     .segmented button.active {
       background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm);
@@ -205,37 +205,37 @@
     }
 
     .rail-controls {
-      padding: 0.8rem 0.85rem;
+      padding: 0.85rem 0.9rem;
       border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 0.5rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
     }
     .scope-bar { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
-    .scope-bar button { padding: 0.34rem 0.2rem; font-size: 0.75rem; }
+    .scope-bar button { padding: 0.46rem 0.45rem; font-size: 0.78rem; }
 
     .search-field { position: relative; }
     .search-field .icon {
-      position: absolute; inset-inline-start: 0.65rem; top: 50%; transform: translateY(-50%);
+      position: absolute; inset-inline-start: 0.75rem; top: 50%; transform: translateY(-50%);
       color: var(--ink-muted); pointer-events: none;
     }
     .search-field input {
-      width: 100%; font-family: inherit; font-size: 0.84rem;
+      width: 100%; font-family: inherit; font-size: 0.85rem;
       background: var(--surface); color: var(--ink);
       border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      padding: 0.44rem 0.7rem 0.44rem 0.7rem;
-      padding-inline-start: 2.1rem;
+      padding: 0.54rem 0.78rem;
+      padding-inline-start: 2.25rem;
     }
     .search-field input::placeholder { color: var(--ink-muted); }
 
-    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
     .rail-controls select {
-      width: 100%; font-family: inherit; font-size: 0.8rem; font-weight: 500;
+      width: 100%; font-family: inherit; font-size: 0.82rem; font-weight: 500;
       background: var(--surface); color: var(--ink);
       border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      padding: 0.4rem 0.55rem;
+      padding: 0.52rem 0.68rem;
     }
     .rail-meta {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.75rem; color: var(--ink-muted); padding-top: 0.1rem;
+      font-size: 0.78rem; color: var(--ink-muted); padding-top: 0.15rem;
     }
 
     .lead-list { overflow-y: auto; flex: 1; }
@@ -436,7 +436,7 @@
     th, td { padding: 0.68rem 0.85rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
     th { font-weight: 700; color: var(--ink-secondary); font-size: 0.78rem; white-space: nowrap; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #FAF9F6; }
+    tbody tr:hover { background: #F8FAFC; }
 
     @container (max-width: 640px) {
       table, thead, tbody, tr, th, td { display: block; }
@@ -581,7 +581,7 @@
 
         <div class="rail-meta">
           <span id="filterCountLabel">جارٍ التحميل...</span>
-          <button type="button" class="ghost hidden" id="resetFiltersBtn" data-action="reset-filters" style="padding:0.15rem 0.45rem;font-size:0.74rem">مسح الفلاتر</button>
+          <button type="button" class="ghost hidden" id="resetFiltersBtn" data-action="reset-filters" style="padding:0.3rem 0.6rem;font-size:0.78rem">مسح الفلاتر</button>
         </div>
       </div>
 
@@ -602,7 +602,7 @@
       <span>خريطة فجوات سوق بنها الكلي (26 بنداً قياسياً)</span>
       <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap">
         <div id="pkgDistribution" style="display:flex;gap:0.4rem;flex-wrap:wrap"></div>
-        <select id="marketPillarFilter" aria-label="تصفية حسب الركيزة" style="background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);border-radius:7px;padding:0.38rem 0.65rem;font-family:inherit;font-size:0.82rem">
+        <select id="marketPillarFilter" aria-label="تصفية حسب الركيزة" style="background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);border-radius:7px;padding:0.54rem 0.82rem;font-family:inherit;font-size:0.84rem">
           <option value="all">كل الركائز الست</option>
         </select>
       </div>
