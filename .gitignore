@@ -1,6 +1,7 @@
 # Secrets & environment
 .env
 *.key
+.gemini
 
 # Local data stores & raw captures (monorepo projects)
 data/raw/*
