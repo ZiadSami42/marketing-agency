@@ -3,328 +3,498 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>رادار فجوات السوق وبروفايلات العملاء — بنها | GAP-HUNTER OS</title>
+  <title>استوديو الاستخبارات وتشخيص البراندات — Marketing Agency</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0a0e17;
-      --surface: #111827;
-      --surface-2: #182235;
-      --surface-3: #1f2c44;
-      --border: #26344f;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.15);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.15);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.15);
-      --slate-soft: rgba(148, 163, 184, 0.15);
-      --radius: 14px;
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-rail: #ECEAE3;
+      --surface-subtle: #F1EFE9;
+      --border: #DDD9CE;
+      --border-strong: #C5C0B2;
+      --ink: #14171F;
+      --ink-secondary: #474E5D;
+      --ink-muted: #646B7A;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-tint: #EFF4FF;
+      --accent-border: #BFDBFE;
+      --crit: #B91C1C;
+      --crit-bg: #FEF2F2;
+      --crit-border: #FECACA;
+      --mod: #9A3412;
+      --mod-bg: #FFF7ED;
+      --mod-border: #FED7AA;
+      --pass: #0F766E;
+      --pass-bg: #F0FDFA;
+      --pass-border: #99F6E4;
+      --unk: #475569;
+      --unk-bg: #F1F5F9;
+      --unk-border: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(20, 23, 31, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 23, 31, 0.12);
+      --radius: 10px;
+      --radius-sm: 7px;
+      --topbar-h: 58px;
     }
+
     * { box-sizing: border-box; }
+    ::selection { background: var(--accent-tint); color: var(--accent-hover); }
+
     body {
       margin: 0;
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.62;
       font-variant-numeric: tabular-nums;
+      caret-color: var(--accent);
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--blue); text-decoration: none; }
+
+    /* Subtle themed scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+    a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    button {
-      font-family: inherit; cursor: pointer;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      border-radius: 10px; padding: 0.46rem 0.88rem; font-weight: 700; font-size: 0.84rem;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .icon { width: 16px; height: 16px; flex-shrink: 0; vertical-align: -2px; }
+    .icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Unified Button Vocabulary */
+    button, .btn-link {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+      white-space: nowrap;
     }
-    button:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-3); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.primary { background: var(--accent); color: #0a0e17; border-color: var(--accent); }
-    button.primary:hover:not(:disabled) { background: #fbbf24; }
-    button.active { background: var(--accent-soft); border-color: var(--accent); color: #fcd34d; }
-    button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
-    button.ghost:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+    button:hover:not(:disabled), .btn-link:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+      text-decoration: none;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    button.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+    button.ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: transparent;
+    }
 
-    .ltr { dir: ltr; unicode-bidi: isolate; display: inline-block; }
-
-    /* Topbar */
+    /* Top Workspace Bar */
     header.topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 14, 23, 0.94);
-      backdrop-filter: blur(12px);
+      min-height: var(--topbar-h);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.25rem;
+      padding: 0.55rem 1.25rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem;
     }
-    .brand-title { display: flex; align-items: center; gap: 0.7rem; }
-    .brand-badge {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #0a0e17; font-weight: 800; padding: 0.35rem 0.65rem; border-radius: 10px; font-size: 0.85rem;
+    .brand-group { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: var(--ink); color: #FFFFFF;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand-title h1 { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
-    .brand-title small { color: var(--muted); display: block; font-size: 0.76rem; }
+    .brand-text h1 { margin: 0; font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-text span { font-size: 0.74rem; color: var(--ink-muted); display: block; }
 
-    .kpi-ribbon { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    .kpi-pill {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 11px; padding: 0.3rem 0.72rem; font-size: 0.79rem; color: var(--muted);
+    .top-stats { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+    .stat-inline { font-size: 0.78rem; color: var(--ink-muted); display: flex; align-items: baseline; gap: 0.3rem; }
+    .stat-inline strong { font-size: 0.92rem; color: var(--ink); font-weight: 700; }
+
+    .top-nav { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .mode-indicator {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.74rem; font-weight: 600; color: var(--ink-secondary);
+      padding: 0.25rem 0.6rem; border-radius: 999px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
     }
-    .kpi-pill strong { color: var(--text); font-size: 0.94rem; margin-inline-start: 0.25rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
+    .dot.live { background: var(--pass); }
+    .dot.static { background: var(--accent); }
 
-    .nav-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .segmented {
+      display: inline-flex; background: var(--surface-rail);
+      border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px;
+    }
+    .segmented button {
+      border: none; background: transparent; color: var(--ink-secondary);
+      padding: 0.36rem 0.72rem; font-size: 0.8rem; border-radius: 6px;
+    }
+    .segmented button.active {
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm);
+    }
+
     .mobile-drawer-btn { display: none; }
 
-    /* Main Split Layout */
-    .app-grid {
+    /* Workspace Split Grid */
+    .workspace {
       display: grid;
-      grid-template-columns: 380px minmax(0, 1fr);
-      min-height: calc(100vh - 72px);
+      grid-template-columns: 356px minmax(0, 1fr);
+      min-height: calc(100vh - var(--topbar-h));
     }
 
-    aside.sidebar {
+    /* Left/Right Navigation Rail (Second Neutral Layer) */
+    aside.rail {
+      background: var(--surface-rail);
       border-inline-end: 1px solid var(--border);
-      background: var(--surface);
       display: flex; flex-direction: column;
-      max-height: calc(100vh - 72px);
-      position: sticky; top: 72px;
+      max-height: calc(100vh - var(--topbar-h));
+      position: sticky; top: var(--topbar-h);
     }
     .drawer-backdrop { display: none; }
 
     @media (max-width: 980px) {
-      .app-grid { grid-template-columns: 1fr; }
-      .mobile-drawer-btn { display: inline-flex; align-items: center; gap: 0.35rem; }
-      aside.sidebar {
+      header.topbar { padding: 0.5rem 0.85rem; gap: 0.5rem; }
+      .brand-text span, .top-stats, .mode-indicator { display: none; }
+      .top-nav { width: 100%; }
+      .top-nav .segmented { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .mobile-drawer-btn { display: inline-flex; }
+      aside.rail {
         position: fixed; inset-block: 0; inset-inline-start: 0;
-        width: min(88vw, 390px); max-height: 100vh; z-index: 60;
-        transform: translateX(100%); transition: transform 0.22s ease;
-        box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
+        width: min(88vw, 370px); max-height: 100vh; z-index: 60;
+        transform: translateX(100%); transition: transform 200ms ease-out;
+        box-shadow: var(--shadow-md);
       }
-      aside.sidebar.open { transform: translateX(0); }
+      aside.rail.open { transform: translateX(0); }
       .drawer-backdrop.open {
         display: block; position: fixed; inset: 0; z-index: 50;
-        background: rgba(5, 8, 14, 0.72); backdrop-filter: blur(2px);
+        background: rgba(20, 23, 31, 0.42);
       }
     }
 
-    .filters {
-      padding: 0.85rem; border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 0.52rem;
+    .rail-controls {
+      padding: 0.8rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.5rem;
     }
-    .filters input, .filters select {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.7rem;
-      font-family: inherit; font-size: 0.84rem;
+    .scope-bar { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .scope-bar button { padding: 0.34rem 0.2rem; font-size: 0.75rem; }
+
+    .search-field { position: relative; }
+    .search-field .icon {
+      position: absolute; inset-inline-start: 0.65rem; top: 50%; transform: translateY(-50%);
+      color: var(--ink-muted); pointer-events: none;
     }
-    .scope-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
-    .scope-row button { font-size: 0.75rem; padding: 0.38rem 0.25rem; }
-    .filter-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-    .filter-footer {
+    .search-field input {
+      width: 100%; font-family: inherit; font-size: 0.84rem;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 0.44rem 0.7rem 0.44rem 0.7rem;
+      padding-inline-start: 2.1rem;
+    }
+    .search-field input::placeholder { color: var(--ink-muted); }
+
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .rail-controls select {
+      width: 100%; font-family: inherit; font-size: 0.8rem; font-weight: 500;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 0.4rem 0.55rem;
+    }
+    .rail-meta {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 0.5rem; font-size: 0.76rem; color: var(--muted); padding-top: 0.15rem;
+      font-size: 0.75rem; color: var(--ink-muted); padding-top: 0.1rem;
     }
 
-    .lead-list { overflow-y: auto; padding: 0.65rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-    .lead-card {
-      text-align: right; width: 100%;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 0.72rem 0.82rem; cursor: pointer; display: block;
+    .lead-list { overflow-y: auto; flex: 1; }
+    .lead-row {
+      width: 100%; text-align: right; display: block;
+      background: transparent; border: none; border-bottom: 1px solid var(--border);
+      border-radius: 0; padding: 0.72rem 0.9rem; cursor: pointer;
+      transition: background 140ms ease-out;
     }
-    .lead-card:hover { border-color: #475d85; background: #141c2c; }
-    .lead-card.selected { border-color: var(--accent); background: #192338; box-shadow: 0 0 0 1px var(--accent); }
-    .lead-card-top { display: flex; justify-content: space-between; align-items: start; gap: 0.45rem; }
-    .lead-card-name {
-      font-weight: 700; font-size: 0.92rem; color: var(--text);
+    .lead-row:hover { background: rgba(255, 255, 255, 0.6); border-color: var(--border); }
+    .lead-row.selected {
+      background: var(--surface);
+      box-shadow: inset -3px 0 0 var(--accent);
+    }
+    .lead-row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .lead-row-name {
+      font-weight: 600; font-size: 0.88rem; color: var(--ink); line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .lead-card-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.42rem; align-items: center; }
-
-    /* Badges */
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.22rem;
-      padding: 0.14rem 0.52rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700; white-space: nowrap;
+    .lead-row-sub {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin-top: 0.3rem; font-size: 0.74rem; color: var(--ink-muted);
     }
-    .b-red { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
-    .b-amber { background: var(--accent-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
-    .b-green { background: var(--green-soft); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
-    .b-blue { background: var(--blue-soft); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-    .b-slate { background: var(--slate-soft); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
 
-    /* Detail Pane */
-    main.detail-pane { padding: 1.25rem 1.65rem 3.5rem; overflow-y: auto; }
-    @media (max-width: 680px) { main.detail-pane { padding: 1rem 0.9rem 3rem; } }
+    /* Semantic Pills (Restrained, High-Contrast Daylight) */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.12rem 0.5rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .p-crit { background: var(--crit-bg); color: var(--crit); border-color: var(--crit-border); }
+    .p-mod  { background: var(--mod-bg);  color: var(--mod);  border-color: var(--mod-border); }
+    .p-pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
+    .p-unk  { background: var(--unk-bg);  color: var(--unk);  border-color: var(--unk-border); }
+    .p-blue { background: var(--accent-tint); color: var(--accent); border-color: var(--accent-border); }
 
-    .section-card {
+    /* Main Editorial Canvas (Flat Sheets — Zero Nested Cards) */
+    main.canvas { padding: 1.5rem 2rem 4rem; overflow-y: auto; max-width: 1120px; width: 100%; margin: 0 auto; }
+    @media (max-width: 720px) { main.canvas { padding: 1rem 0.95rem 3.5rem; } }
+
+    .masthead {
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .masthead-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    }
+    .masthead h2 {
+      margin: 0.35rem 0 0.25rem; font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -0.015em; line-height: 1.25; color: var(--ink);
+    }
+    .masthead-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      font-size: 0.82rem; color: var(--ink-secondary);
+    }
+    .ext-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .ext-links a {
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      padding: 0.28rem 0.62rem; border-radius: 6px; font-size: 0.78rem; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary);
+    }
+    .ext-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Horizontal Segmented Readiness Meter (Replaces Decorative Rings) */
+    .readiness-panel {
+      min-width: 250px; flex: 0 1 310px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.8rem 0.95rem;
+    }
+    .readiness-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.45rem; }
+    .readiness-head span { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
+    .readiness-head strong { font-size: 1.35rem; font-weight: 700; }
+    .meter-track {
+      display: flex; height: 8px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-rail); gap: 1px;
+    }
+    .m-pass { background: var(--pass); }
+    .m-mod  { background: #D97706; }
+    .m-crit { background: var(--crit); }
+    .m-unk  { background: #CBD5E1; }
+    .readiness-legend {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.55rem;
+      font-size: 0.73rem; color: var(--ink-secondary);
+    }
+
+    .action-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem;
+    }
+
+    /* Underline Tabs (Operate Pattern) */
+    .underline-tabs {
+      display: flex; gap: 1.4rem; border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem; overflow-x: auto;
+    }
+    .underline-tabs button {
+      border: none; background: transparent; border-radius: 0;
+      padding: 0.6rem 0.1rem; color: var(--ink-muted); font-weight: 600; font-size: 0.88rem;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .underline-tabs button:hover { background: transparent; color: var(--ink); border-color: transparent; }
+    .underline-tabs button.active {
+      background: transparent; color: var(--accent); border-bottom-color: var(--accent);
+    }
+
+    /* Editorial Sections (Clean Separation, Generous Breathing Room) */
+    .sheet {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.15rem 1.3rem; margin-bottom: 1.1rem;
+      border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-bottom: 1.15rem;
     }
-    .section-title {
-      margin: 0 0 0.85rem; font-size: 1.02rem; font-weight: 800;
+    .section-heading {
+      margin: 1.6rem 0 0.65rem; font-size: 1.02rem; font-weight: 700; color: var(--ink);
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
     }
-    .hero-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-    .hero-links a {
-      background: var(--surface-2); border: 1px solid var(--border);
-      padding: 0.25rem 0.62rem; border-radius: 8px; font-size: 0.78rem; color: var(--text);
-    }
-    .hero-links a:hover { border-color: var(--blue); text-decoration: none; }
+    .section-heading:first-child { margin-top: 0; }
+    .prose { max-width: 72ch; color: var(--ink-secondary); margin: 0; font-size: 0.9rem; }
 
-    /* SVG Circular Progress Ring */
-    .ring-card {
-      display: flex; align-items: center; gap: 0.9rem;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 0.65rem 0.95rem;
+    .promise-sheet {
+      background: var(--accent-tint); border: 1px solid var(--accent-border);
+      border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1.15rem;
     }
-    .ring-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
-    .ring-wrap svg { width: 78px; height: 78px; transform: rotate(-90deg); }
-    .ring-label {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; line-height: 1;
-    }
-    .ring-label small { font-size: 0.62rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .promise-sheet .label { font-size: 0.76rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .promise-sheet .statement { font-size: 1.08rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin-bottom: 0.45rem; }
 
-    .quick-actions {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
-      padding-top: 0.9rem; border-top: 1px solid var(--border);
+    .copy-block {
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.95rem 1.05rem;
+      white-space: pre-wrap; font-size: 0.88rem; color: var(--ink); max-width: 75ch;
+      line-height: 1.7;
     }
 
-    /* Profile Sub-Tabs */
-    .sub-tabs {
-      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem;
-      background: var(--surface); border: 1px solid var(--border); padding: 0.45rem; border-radius: 12px;
+    /* Flat KPI Ledger Strip */
+    .kpi-ledger {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; margin-bottom: 1.25rem;
     }
-    .sub-tabs button { flex: 1; min-width: 150px; }
+    .kpi-cell {
+      padding: 0.85rem 1rem; border-inline-end: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .kpi-cell small { display: block; font-size: 0.74rem; color: var(--ink-muted); font-weight: 500; }
+    .kpi-cell strong { display: block; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-top: 0.15rem; }
+    .kpi-cell .sub { font-size: 0.73rem; color: var(--ink-secondary); margin-top: 0.2rem; }
 
-    .promise-banner {
-      background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(16,185,129,0.11));
-      border: 1px solid rgba(245,158,11,0.38); border-radius: 12px; padding: 1rem 1.15rem; margin-bottom: 1rem;
+    /* Studio Proof Contact Sheet Gallery */
+    .proof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.85rem; }
+    .proof-frame {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      overflow: hidden; padding: 0; text-align: right; display: flex; flex-direction: column; align-items: stretch;
+      cursor: pointer; transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
     }
-    .critique-box {
-      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.9rem; margin-bottom: 1rem;
+    .proof-frame:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .proof-frame img {
+      width: 100%; height: 152px; object-fit: cover; display: block; background: var(--surface-rail);
     }
-    .copy-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 0.9rem 1rem; white-space: pre-wrap; font-size: 0.89rem; margin-top: 0.45rem;
+    .proof-frame figcaption {
+      width: 100%; padding: 0.48rem 0.7rem; font-size: 0.75rem; font-weight: 600; color: var(--ink-secondary);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
     }
 
-    /* Metrics & Gallery */
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.65rem; }
-    .metric-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.72rem 0.85rem; }
-    .metric-box small { display: block; color: var(--muted); font-size: 0.74rem; }
-    .metric-box strong { font-size: 1.12rem; font-weight: 800; }
-
-    .visual-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 0.8rem; }
-    .visual-item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
-      cursor: pointer; padding: 0; text-align: right; display: flex; flex-direction: column;
+    /* Content Pillars Allocation */
+    .pillars-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; }
+    .pillar-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
     }
-    .visual-item:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .visual-item img { width: 100%; height: 145px; object-fit: cover; display: block; background: #070a10; }
-    .visual-item span { padding: 0.45rem 0.65rem; font-size: 0.76rem; color: var(--muted); }
+    .alloc-track { height: 5px; background: var(--surface-rail); border-radius: 999px; overflow: hidden; margin: 0.45rem 0 0.6rem; }
+    .alloc-fill { height: 100%; background: var(--accent); }
 
-    /* Collapsible Pillars */
-    details.pillar-block {
-      margin-bottom: 0.85rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg);
+    /* A-to-Z Audit Ledger */
+    details.pillar-group {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 0.85rem; overflow: hidden;
     }
-    details.pillar-block summary {
-      background: var(--surface-2); padding: 0.7rem 0.95rem; font-weight: 700; font-size: 0.92rem;
+    details.pillar-group summary {
+      padding: 0.75rem 1rem; background: var(--surface-subtle); font-weight: 700; font-size: 0.9rem;
       display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none;
     }
-    details.pillar-block summary::-webkit-details-marker { display: none; }
-    .check-row {
-      display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 0.8rem;
-      padding: 0.72rem 0.95rem; border-top: 1px solid var(--border); align-items: start;
+    details.pillar-group summary::-webkit-details-marker { display: none; }
+    .audit-row {
+      display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0.85rem;
+      padding: 0.78rem 1rem; border-top: 1px solid var(--border); align-items: start;
     }
-    @media (max-width: 640px) { .check-row { grid-template-columns: 1fr; } }
-    .check-evidence { font-size: 0.84rem; color: var(--muted); margin-top: 0.2rem; }
-    .check-solution { font-size: 0.78rem; color: #fcd34d; margin-top: 0.25rem; }
+    @media (max-width: 640px) { .audit-row { grid-template-columns: 1fr; gap: 0.35rem; } }
+    .audit-title { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+    .audit-evidence { font-size: 0.83rem; color: var(--ink-secondary); margin-top: 0.2rem; max-width: 72ch; }
+    .audit-fix { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-top: 0.25rem; }
 
-    /* Responsive Tables with @container stacked mode */
+    /* Responsive Semantic Tables (@container) */
     .table-wrapper {
-      overflow: auto; max-inline-size: 100%; max-block-size: min(580px, 75vh);
-      container-type: inline-size; border: 1px solid var(--border); border-radius: 12px;
+      overflow: auto; max-inline-size: 100%; max-block-size: min(600px, 75vh);
+      container-type: inline-size;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.85rem; }
-    thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-2); }
-    th, td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
-    th { font-weight: 700; color: #cbd5e1; white-space: nowrap; }
-    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.84rem; }
+    thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-subtle); }
+    th, td { padding: 0.68rem 0.85rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { font-weight: 700; color: var(--ink-secondary); font-size: 0.78rem; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FAF9F6; }
 
     @container (max-width: 640px) {
       table, thead, tbody, tr, th, td { display: block; }
       thead { display: none; }
-      tr { margin: 0.65rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 0.4rem 0.6rem; }
-      td { border-bottom: 1px dashed rgba(255,255,255,0.07); padding: 0.4rem 0.2rem; }
-      td:last-child { border-bottom: none; }
-      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); display: inline-block; margin-inline-end: 0.35rem; }
+      tr { border-bottom: 2px solid var(--border); padding: 0.65rem 0.85rem; }
+      td { border-bottom: none; padding: 0.25rem 0; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--ink-muted); margin-inline-end: 0.35rem; }
     }
 
-    /* Market Analytics */
-    .market-container { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
-    .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; margin-bottom: 1.2rem; }
-    .top3-card {
-      background: linear-gradient(160deg, rgba(239,68,68,0.12), var(--surface));
-      border: 1px solid rgba(239,68,68,0.35); border-radius: 14px; padding: 1rem 1.1rem;
+    /* Market-Wide Analytics */
+    .market-canvas { max-width: 1220px; margin: 0 auto; padding: 1.5rem 1.75rem 4rem; }
+    .priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.9rem; margin-bottom: 1.4rem; }
+    .priority-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem 1.15rem;
     }
-    .stacked-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-2); min-width: 120px; margin-top: 0.3rem; }
-    .seg-crit { background: var(--red); }
-    .seg-mod { background: var(--accent); }
-    .seg-pass { background: var(--green); }
+    .stacked-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: var(--surface-rail); min-width: 115px; margin-top: 0.3rem; }
 
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
-    .pillar-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
-    .bar-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 0.4rem 0 0.6rem; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); }
-
-    /* Shimmer Skeleton */
+    /* Skeleton Loader */
     .skeleton {
-      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
-      background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
-      border-radius: 12px; height: 82px; margin-bottom: 0.7rem;
+      background: linear-gradient(90deg, var(--surface-subtle) 25%, var(--surface-rail) 50%, var(--surface-subtle) 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+      border-radius: var(--radius-sm); height: 74px; margin-bottom: 0.65rem;
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* Native Modal Lightbox */
+    /* Native Lightbox Dialog */
     dialog:modal {
       overscroll-behavior: contain;
-      background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 1rem 1.1rem; max-width: min(94vw, 980px); max-height: 92vh;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 1rem 1.15rem; max-width: min(94vw, 980px); max-height: 92vh;
+      box-shadow: var(--shadow-md);
     }
     dialog::backdrop {
-      background: rgba(5, 8, 14, 0.85); backdrop-filter: blur(5px);
+      background: rgba(20, 23, 31, 0.72);
       overflow: hidden; overscroll-behavior: contain;
     }
-    dialog img { max-width: 100%; max-height: 70vh; display: block; border-radius: 10px; margin: 0.75rem auto; }
+    dialog img { max-width: 100%; max-height: 70vh; display: block; border-radius: 8px; margin: 0.75rem auto; border: 1px solid var(--border); }
     .dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .dialog-top h1 { margin: 0; font-size: 0.98rem; }
-    .dialog-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+    .dialog-top h1 { margin: 0; font-size: 0.96rem; font-weight: 700; }
+    .dialog-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 
     /* Toast */
     #toastRegion {
       position: fixed; inset-block-end: 1.25rem; inset-inline-start: 1.25rem;
-      z-index: 90; display: flex; flex-direction: column; gap: 0.5rem; max-width: 340px;
+      z-index: 90; display: flex; flex-direction: column; gap: 0.45rem; max-width: 340px;
     }
     .toast {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 0.65rem 0.95rem; font-size: 0.84rem; font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      background: var(--ink); color: #FFFFFF; border-radius: var(--radius-sm);
+      padding: 0.62rem 0.9rem; font-size: 0.82rem; font-weight: 600;
+      box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 0.45rem;
     }
-    .toast.success { border-color: var(--green); color: #6ee7b7; }
-    .toast.error { border-color: var(--red); color: #fca5a5; }
+    .toast.error { background: var(--crit); }
 
     .empty-state {
-      text-align: center; padding: 3rem 1.5rem; color: var(--muted);
-      border: 1px dashed var(--border); border-radius: var(--radius);
+      text-align: center; padding: 3rem 1.5rem; color: var(--ink-muted);
+      background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius);
     }
     .hidden { display: none !important; }
 
@@ -335,36 +505,48 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-title">
-      <button type="button" class="mobile-drawer-btn" id="drawerToggleBtn" aria-label="فتح قائمة العملاء">☰ العملاء</button>
-      <span class="brand-badge">GAP-HUNTER OS</span>
-      <div>
-        <h1>رادار فجوات السوق وبروفايلات العملاء — بنها</h1>
-        <small>التشخيص ثنائي الوكلاء (المدقق البصري + المخرج التسويقي) مقابل القائمة المثالية A-to-Z</small>
+    <div class="brand-group">
+      <button type="button" class="mobile-drawer-btn" id="drawerToggleBtn" aria-label="فتح قائمة العملاء">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        العملاء
+      </button>
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>استوديو الاستخبارات وتشخيص البراندات</h1>
+        <span>سوق بنها — مقارنة قائمة الصورة المثالية (A-to-Z) وخطط المخرج التسويقي</span>
       </div>
     </div>
-    <div class="kpi-ribbon" id="kpiRibbon"></div>
-    <div class="nav-controls">
-      <span id="modeBadge" class="badge b-slate">جارٍ الاتصال...</span>
-      <div class="nav-tabs" role="tablist" aria-label="أقسام النظام">
+
+    <div class="top-stats" id="kpiRibbon"></div>
+
+    <div class="top-nav">
+      <span id="modeBadge" class="mode-indicator"><span class="dot"></span> جارٍ التحقق...</span>
+      <div class="segmented" role="tablist" aria-label="أقسام النظام">
         <button type="button" role="tab" aria-selected="true" aria-controls="viewProfiles" id="tabProfiles" class="active" data-action="switch-view" data-view="profiles">بروفايلات العملاء</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="viewMarket" id="tabMarket" data-action="switch-view" data-view="market">تحليل فجوات السوق الكلي</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="viewMarket" id="tabMarket" data-action="switch-view" data-view="market">فجوات السوق الكلي</button>
       </div>
     </div>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <section id="viewProfiles" class="app-grid">
-    <aside class="sidebar" id="sidebarDrawer" aria-label="قائمة العملاء والفلاتر">
-      <div class="filters">
-        <div class="scope-row">
+  <section id="viewProfiles" class="workspace">
+    <aside class="rail" id="sidebarDrawer" aria-label="قائمة العملاء والفلاتر">
+      <div class="rail-controls">
+        <div class="segmented scope-bar">
           <button type="button" id="scDiagnosed" class="active" data-action="set-scope" data-scope="diagnosed">المُشخّصون</button>
           <button type="button" id="scTop40" data-action="set-scope" data-scope="top40">أقوى 40</button>
           <button type="button" id="scAll" data-action="set-scope" data-scope="all">الكل</button>
         </div>
-        <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الكود أو المنطقة... (اضغط /)" aria-label="بحث في العملاء" />
-        <div class="filter-2col">
+
+        <div class="search-field">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الكود أو المنطقة (اضغط /)" aria-label="بحث في العملاء" />
+        </div>
+
+        <div class="filter-row">
           <select id="verticalFilter" aria-label="تصفية حسب القطاع">
             <option value="all">كل القطاعات</option>
             <option value="dental_aesthetics">مراكز أسنان وتجميل</option>
@@ -383,80 +565,97 @@
             <option value="triage">أعلى Triage Score</option>
           </select>
         </div>
-        <div class="filter-2col">
+
+        <div class="filter-row">
           <select id="packageFilter" aria-label="تصفية حسب الباقة المقترحة">
             <option value="all">كل الباقات</option>
             <option value="FULL_TRANSFORMATION">تحوّل كامل</option>
             <option value="GROWTH_RETAINER">باقة نمو شهرية</option>
             <option value="PILOT_ENTRY">باقة تأسيسية</option>
           </select>
-          <button type="button" id="visualsOnlyBtn" data-action="toggle-visuals">🖼 لديهم صور فقط</button>
+          <button type="button" id="visualsOnlyBtn" data-action="toggle-visuals">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            بصور فقط
+          </button>
         </div>
-        <div class="filter-footer">
+
+        <div class="rail-meta">
           <span id="filterCountLabel">جارٍ التحميل...</span>
-          <button type="button" class="ghost hidden" id="resetFiltersBtn" data-action="reset-filters" style="padding:0.15rem 0.45rem;font-size:0.74rem">مسح الفلاتر ✕</button>
+          <button type="button" class="ghost hidden" id="resetFiltersBtn" data-action="reset-filters" style="padding:0.15rem 0.45rem;font-size:0.74rem">مسح الفلاتر</button>
         </div>
       </div>
+
       <div class="lead-list" id="leadList">
-        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        <div style="padding:0.75rem"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
       </div>
     </aside>
 
-    <main class="detail-pane" id="detailPane">
-      <div class="skeleton" style="height:140px"></div>
+    <main class="canvas" id="detailPane">
+      <div class="skeleton" style="height:130px"></div>
       <div class="skeleton" style="height:260px"></div>
     </main>
   </section>
 
-  <section id="viewMarket" class="market-container hidden">
-    <div id="top3Priorities" class="top3-grid"></div>
-    <div class="section-card">
-      <div class="section-title">
-        <span>خريطة أكثر الفجوات تكراراً في سوق بنها (26 بنداً قياسياً)</span>
-        <select id="marketPillarFilter" aria-label="تصفية حسب الركيزة" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:0.4rem 0.7rem;font-family:inherit;font-size:0.84rem">
+  <section id="viewMarket" class="market-canvas hidden">
+    <div id="top3Priorities" class="priority-grid"></div>
+    <div class="section-heading">
+      <span>خريطة فجوات سوق بنها الكلي (26 بنداً قياسياً)</span>
+      <div style="display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap">
+        <div id="pkgDistribution" style="display:flex;gap:0.4rem;flex-wrap:wrap"></div>
+        <select id="marketPillarFilter" aria-label="تصفية حسب الركيزة" style="background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);border-radius:7px;padding:0.38rem 0.65rem;font-family:inherit;font-size:0.82rem">
           <option value="all">كل الركائز الست</option>
         </select>
       </div>
-      <div id="pkgDistribution" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1rem;"></div>
-      <div tabindex="0" role="region" aria-label="جدول فجوات السوق الكلي" class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>الفجوة (A-to-Z)</th>
-              <th>نسبة الفجوة في السوق</th>
-              <th>حرجة</th>
-              <th>متوسطة</th>
-              <th>متحقق</th>
-              <th>غير مرصود</th>
-              <th>الحل الذي تقدمه الوكالة</th>
-              <th>المسؤول</th>
-            </tr>
-          </thead>
-          <tbody id="marketGapsBody"></tbody>
-        </table>
-      </div>
+    </div>
+    <div tabindex="0" role="region" aria-label="جدول فجوات السوق الكلي" class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>الفجوة القياسية (A-to-Z)</th>
+            <th>نسبة الفجوة في السوق</th>
+            <th>حرجة</th>
+            <th>متوسطة</th>
+            <th>متحقق</th>
+            <th>غير مرصود</th>
+            <th>الحل بالوكالة</th>
+            <th>المسؤول</th>
+          </tr>
+        </thead>
+        <tbody id="marketGapsBody"></tbody>
+      </table>
     </div>
   </section>
 
   <dialog id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
     <div class="dialog-top">
       <h1 id="lightboxTitle">معاينة أصل بصري</h1>
-      <div style="display:flex;gap:0.5rem;align-items:center">
-        <a id="lightboxFullLink" href="#" target="_blank" style="font-size:0.8rem">فتح بالحجم الكامل ↗</a>
-        <form method="dialog"><button type="submit" autofocus>إغلاق ✕</button></form>
+      <div style="display:flex;gap:0.65rem;align-items:center">
+        <a id="lightboxFullLink" href="#" target="_blank" rel="noopener" style="font-size:0.8rem;font-weight:600">فتح بالحجم الكامل</a>
+        <form method="dialog"><button type="submit" autofocus>إغلاق</button></form>
       </div>
     </div>
     <img id="lightboxImg" src="" alt="" />
     <div class="dialog-nav">
-      <button type="button" id="lbPrevBtn" data-action="lb-prev">→ السابق</button>
-      <span id="lbCounter" style="font-size:0.82rem;color:var(--muted)">1 / 1</span>
-      <button type="button" id="lbNextBtn" data-action="lb-next">التالي ←</button>
+      <button type="button" id="lbPrevBtn" data-action="lb-prev">السابق</button>
+      <span id="lbCounter" style="font-size:0.8rem;color:var(--ink-muted)">1 / 1</span>
+      <button type="button" id="lbNextBtn" data-action="lb-next">التالي</button>
     </div>
   </dialog>
 
   <div id="toastRegion" role="status" aria-live="polite"></div>
 
   <script>
+    const ICONS = {
+      copy: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      video: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg>',
+      globe: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+      pin: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',
+      ext: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+      phone: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+      img: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>',
+      check: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    };
+
     const VERTICAL_AR = {
       dental_aesthetics: "أسنان وتجميل",
       medical_clinic: "عيادات وليزر",
@@ -466,16 +665,16 @@
       restaurant_cafe: "مطاعم وكافيهات",
       other: "أخرى / توظيف",
     };
-    const STATUS_BADGE = {
-      PASS: ['b-green', 'متحقق ✓'],
-      GAP_CRITICAL: ['b-red', 'فجوة حرجة !'],
-      GAP_MODERATE: ['b-amber', 'تحسين متوسط'],
-      UNKNOWN_NEEDS_CAPTURE: ['b-slate', 'غير مرصود'],
+    const STATUS_META = {
+      PASS: ['p-pass', 'متحقق'],
+      GAP_CRITICAL: ['p-crit', 'فجوة حرجة'],
+      GAP_MODERATE: ['p-mod', 'تحسين متوسط'],
+      UNKNOWN_NEEDS_CAPTURE: ['p-unk', 'غير مرصود'],
     };
-    const PKG_BADGE = {
-      PILOT_ENTRY: ['b-blue', 'باقة تأسيسية (Pilot)'],
-      GROWTH_RETAINER: ['b-amber', 'باقة نمو شهرية (Growth)'],
-      FULL_TRANSFORMATION: ['b-red', 'تحوّل كامل (Full Transformation)'],
+    const PKG_META = {
+      PILOT_ENTRY: ['p-blue', 'باقة تأسيسية (Pilot)'],
+      GROWTH_RETAINER: ['p-mod', 'باقة نمو شهرية (Growth)'],
+      FULL_TRANSFORMATION: ['p-crit', 'تحوّل كامل (Full Transformation)'],
     };
 
     const state = {
@@ -492,13 +691,11 @@
       search: '',
       selectedId: null,
       activeProfileTab: 'plan',
-      gapFilter: 'ALL',
       copyBank: {},
       galleryImages: [],
       lbIdx: 0,
     };
 
-    /* Unified Dual-Mode DataClient (Local Server REST API vs Static GitHub Pages JSON) */
     async function safeFetchJson(url, timeoutMs = 15000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -506,9 +703,7 @@
         const res = await fetch(url, { signal: ctrl.signal, cache: state.mode === 'api' ? 'no-store' : 'default' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.json();
-      } finally {
-        clearTimeout(timer);
-      }
+      } finally { clearTimeout(timer); }
     }
 
     const DataClient = {
@@ -531,9 +726,7 @@
       },
     };
 
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function fmtNum(n) { return (n === null || n === undefined) ? '—' : Number(n).toLocaleString('en-US'); }
 
     function showToast(msg, type = 'info') {
@@ -542,32 +735,25 @@
       el.className = `toast ${type}`;
       el.textContent = msg;
       reg.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+      setTimeout(() => el.remove(), 2500);
     }
 
-    async function copyToClipboard(text, label = 'تم النسخ ✓') {
+    async function copyToClipboard(text, label = 'تم النسخ إلى الحافظة') {
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
           const ta = document.createElement('textarea');
           ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
         }
-        showToast(label, 'success');
-      } catch (_) {
-        showToast('تعذر النسخ التلقائي — انسخ النص يدوياً', 'error');
-      }
+        showToast(label, 'info');
+      } catch (_) { showToast('تعذر النسخ التلقائي — انسخ النص يدوياً', 'error'); }
     }
 
-    /* Native Modal Lightbox with Prev/Next + Keyboard + Light-Dismiss Fallback */
     const lb = document.getElementById('lightboxDialog');
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       let pressedOut = false;
-      const isOut = (e) => {
-        const r = lb.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
+      const isOut = (e) => { const r = lb.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
       lb.addEventListener('pointerdown', (e) => { pressedOut = isOut(e); });
       lb.addEventListener('pointerup', (e) => { if (pressedOut && isOut(e)) lb.close(); });
     }
@@ -587,7 +773,6 @@
       if (!lb.open) lb.showModal();
     }
 
-    /* Mobile Drawer */
     function toggleDrawer(force) {
       const drawer = document.getElementById('sidebarDrawer');
       const bd = document.getElementById('drawerBackdrop');
@@ -596,7 +781,6 @@
       bd.classList.toggle('open', open);
     }
 
-    /* Filtering & Sorting (0ms client-side across all 222 leads) */
     function getFilteredLeads() {
       const q = state.search.trim().toLowerCase();
       let list = state.allLeads.filter(l => {
@@ -623,30 +807,30 @@
       const filtered = getFilteredLeads();
       const hasCustom = state.vertical !== 'all' || state.pkg !== 'all' || state.visualsOnly || state.search.trim() !== '' || state.sort !== 'critical';
       document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasCustom);
-      document.getElementById('filterCountLabel').textContent = `يعرض ${filtered.length} من ${state.allLeads.length} نشاط`;
+      document.getElementById('filterCountLabel').textContent = `يعرض ${filtered.length} من ${state.allLeads.length}`;
 
       const box = document.getElementById('leadList');
       if (!filtered.length) {
-        box.innerHTML = `<div class="empty-state" style="padding:1.5rem">لا توجد نتائج مطابقة للفلاتر الحالية.</div>`;
+        box.innerHTML = `<div style="padding:1.25rem;text-align:center;color:var(--ink-muted);font-size:0.84rem">لا توجد أنشطة مطابقة للفلاتر الحالية.</div>`;
         return;
       }
       box.innerHTML = filtered.map(l => {
         const sel = l.lead_id === state.selectedId ? 'selected' : '';
         const scoreBadge = l.report_id
-          ? `<span class="badge ${l.ideal_readiness_score < 40 ? 'b-red' : (l.ideal_readiness_score < 65 ? 'b-amber' : 'b-green')}">${Math.round(l.ideal_readiness_score)}%</span>`
-          : `<span class="badge b-slate">غير مُشخّص</span>`;
-        const critBadge = l.critical_gaps_count ? `<span class="badge b-red">${l.critical_gaps_count} حرجة</span>` : '';
+          ? `<span class="pill ${l.ideal_readiness_score < 40 ? 'p-crit' : (l.ideal_readiness_score < 65 ? 'p-mod' : 'p-pass')}">${Math.round(l.ideal_readiness_score)}%</span>`
+          : `<span class="pill p-unk">بلا تشخيص</span>`;
+        const critBadge = l.critical_gaps_count ? `<span class="pill p-crit">${l.critical_gaps_count} حرجة</span>` : '';
         return `
-          <button type="button" class="lead-card ${sel}" data-action="select-lead" data-lead-id="${esc(l.lead_id)}">
-            <div class="lead-card-top">
-              <div class="lead-card-name">${esc(l.business_name)}</div>
+          <button type="button" class="lead-row ${sel}" data-action="select-lead" data-lead-id="${esc(l.lead_id)}">
+            <div class="lead-row-head">
+              <span class="lead-row-name">${esc(l.business_name)}</span>
               ${scoreBadge}
             </div>
-            <div class="lead-card-meta">
+            <div class="lead-row-sub">
               <span class="ltr">${esc(l.lead_id)}</span>
               <span>• ${VERTICAL_AR[l.vertical] || esc(l.vertical)}</span>
               ${l.max_followers ? `<span>• ${fmtNum(l.max_followers)} متابع</span>` : ''}
-              ${l.local_visuals ? `<span>• 🖼 ${l.local_visuals}</span>` : ''}
+              ${l.local_visuals ? `<span>• ${ICONS.img} ${l.local_visuals}</span>` : ''}
               ${critBadge}
             </div>
           </button>
@@ -656,11 +840,10 @@
 
     async function selectLead(leadId) {
       state.selectedId = leadId;
-      state.gapFilter = 'ALL';
       toggleDrawer(false);
       renderLeadList();
       const pane = document.getElementById('detailPane');
-      pane.innerHTML = `<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:280px"></div>`;
+      pane.innerHTML = `<div class="skeleton" style="height:130px"></div><div class="skeleton" style="height:260px"></div>`;
       try {
         const data = await DataClient.leadDetail(leadId);
         state.activeProfileTab = data.diagnosis ? 'plan' : 'media';
@@ -670,20 +853,34 @@
       }
     }
 
-    function renderSvgRing(score) {
-      const r = 33, c = 2 * Math.PI * r;
-      const pct = score != null ? Math.max(0, Math.min(100, Number(score))) : 0;
-      const offset = c * (1 - pct / 100);
-      const color = score == null ? '#64748b' : (pct < 40 ? '#ef4444' : (pct < 65 ? '#f59e0b' : '#10b981'));
+    function renderReadinessMeter(diagnosis) {
+      if (!diagnosis) {
+        return `<div class="readiness-panel"><div class="readiness-head"><span>الجاهزية نحو الصورة المثالية</span><strong style="color:var(--ink-muted)">—</strong></div><div style="font-size:0.78rem;color:var(--ink-muted)">لم يُشخّص بعد بالوكيلين.</div></div>`;
+      }
+      const p = diagnosis.passed_checks_count || 0;
+      const m = diagnosis.moderate_gaps_count || 0;
+      const c = diagnosis.critical_gaps_count || 0;
+      const u = diagnosis.unknown_checks_count || 0;
+      const tot = Math.max(1, p + m + c + u);
+      const score = Math.round(diagnosis.ideal_readiness_score);
+      const scoreColor = score < 40 ? 'var(--crit)' : (score < 65 ? 'var(--mod)' : 'var(--pass)');
       return `
-        <div class="ring-wrap" aria-label="نسبة الجاهزية المثالية ${score != null ? Math.round(pct) + '%' : 'غير مقاسة'}">
-          <svg viewBox="0 0 78 78">
-            <circle cx="39" cy="39" r="${r}" fill="none" stroke="#26344f" stroke-width="7"></circle>
-            <circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
-          </svg>
-          <div class="ring-label" style="color:${color}">
-            <span>${score != null ? Math.round(pct) + '%' : '—'}</span>
-            <small>مثالية</small>
+        <div class="readiness-panel">
+          <div class="readiness-head">
+            <span>الجاهزية نحو الصورة المثالية</span>
+            <strong style="color:${scoreColor}">${score}%</strong>
+          </div>
+          <div class="meter-track" aria-label="توزيع البنود الـ 26">
+            <div class="m-pass" style="width:${(p / tot) * 100}%"></div>
+            <div class="m-mod"  style="width:${(m / tot) * 100}%"></div>
+            <div class="m-crit" style="width:${(c / tot) * 100}%"></div>
+            <div class="m-unk"  style="width:${(u / tot) * 100}%"></div>
+          </div>
+          <div class="readiness-legend">
+            <span style="color:var(--crit);font-weight:700">${c} حرجة</span>
+            <span style="color:var(--mod);font-weight:600">${m} متوسطة</span>
+            <span style="color:var(--pass);font-weight:600">${p} متحقق</span>
+            <span style="color:var(--ink-muted)">${u} غير مرصود</span>
           </div>
         </div>
       `;
@@ -700,15 +897,15 @@
       state.galleryImages = localImages.map(a => ({ src: a.resolvedUrl, title: `${a.asset_type} — ${lead.business_name}` }));
 
       const links = [
-        lead.google_maps_url && `<a href="${esc(lead.google_maps_url)}" target="_blank" rel="noopener">📍 خرائط جوجل</a>`,
-        lead.website_url && `<a href="${esc(lead.website_url)}" target="_blank" rel="noopener">🌐 الموقع الرسمي</a>`,
-        lead.facebook_url && `<a href="${esc(lead.facebook_url)}" target="_blank" rel="noopener">📘 فيسبوك</a>`,
-        lead.instagram_url && `<a href="${esc(lead.instagram_url)}" target="_blank" rel="noopener">📸 إنستجرام</a>`,
-        lead.tiktok_url && `<a href="${esc(lead.tiktok_url)}" target="_blank" rel="noopener">🎵 تيك توك</a>`,
-        lead.youtube_url && `<a href="${esc(lead.youtube_url)}" target="_blank" rel="noopener">▶ يوتيوب</a>`,
+        lead.google_maps_url && `<a href="${esc(lead.google_maps_url)}" target="_blank" rel="noopener">${ICONS.pin} خرائط جوجل</a>`,
+        lead.website_url && `<a href="${esc(lead.website_url)}" target="_blank" rel="noopener">${ICONS.globe} الموقع الرسمي</a>`,
+        lead.facebook_url && `<a href="${esc(lead.facebook_url)}" target="_blank" rel="noopener">${ICONS.ext} فيسبوك</a>`,
+        lead.instagram_url && `<a href="${esc(lead.instagram_url)}" target="_blank" rel="noopener">${ICONS.ext} إنستجرام</a>`,
+        lead.tiktok_url && `<a href="${esc(lead.tiktok_url)}" target="_blank" rel="noopener">${ICONS.ext} تيك توك</a>`,
+        lead.youtube_url && `<a href="${esc(lead.youtube_url)}" target="_blank" rel="noopener">${ICONS.ext} يوتيوب</a>`,
       ].filter(Boolean).join('');
 
-      const pkg = diagnosis ? (PKG_BADGE[diagnosis.recommended_package_tier] || ['b-blue', diagnosis.recommended_package_tier]) : null;
+      const pkg = diagnosis ? (PKG_META[diagnosis.recommended_package_tier] || ['p-blue', diagnosis.recommended_package_tier]) : null;
       const forensic = diagnosis ? (diagnosis.forensic || {}) : {};
       const plan = diagnosis ? (diagnosis.director_plan || {}) : {};
 
@@ -716,24 +913,24 @@
         state.copyBank.outreach = plan.killer_outreach_message_ar || '';
         state.copyBank.script25 = plan.spec_demo_25s_script_ar || '';
       } else {
-        state.copyBank.cliCmd = `python3 src/analyzers/two_stage_analyst.py --lead-id ${lead.lead_id}`;
+        state.copyBank.cliCmd = `python3 projects/market-intelligence/src/analyzers/two_stage_analyst.py --lead-id ${lead.lead_id}`;
       }
 
       /* Tab 1: Plan & Persuasion */
       let tabPlanHtml = '';
       if (!diagnosis) {
         tabPlanHtml = state.mode === 'api' ? `
-          <div class="section-card" style="text-align:center;padding:2.2rem">
-            <h3 style="margin-top:0">لم يتم تشغيل التشخيص ثنائي الوكلاء (A-to-Z + المخرج التسويقي) لهذا العميل بعد</h3>
-            <p style="color:var(--muted)">يمكنك تشغيل التحليل الآن محلياً لإصدار التقرير الكامل وخطة الكم والكيف ورسالة الإقناع فوراً.</p>
-            <button type="button" class="primary" data-action="diagnose" data-lead-id="${esc(lead.lead_id)}">تشغيل التشخيص الشامل (2-AI) الآن</button>
+          <div class="empty-state">
+            <h3 style="margin:0 0 0.4rem;color:var(--ink)">لم يتم تشغيل التشخيص ثنائي الوكلاء لهذا النشاط بعد</h3>
+            <p class="prose" style="margin:0 auto 1rem">شغّل الوكيلين الآن لتقييم البنود الـ 26 وإخراج خطة المخرج التسويقي ورسالة الاختراق.</p>
+            <button type="button" class="primary" data-action="diagnose" data-lead-id="${esc(lead.lead_id)}">تشغيل التشخيص الشامل (2-AI)</button>
           </div>
         ` : `
-          <div class="section-card" style="text-align:center;padding:2.2rem">
-            <h3 style="margin-top:0">هذا العميل غير مُشخّص بعد في النسخة الثابتة (GitHub Pages)</h3>
-            <p style="color:var(--muted)">لتشخيص هذا العميل بالوكيلين وإضافته للوحة، نفّذ الأمر التالي محلياً ثم أعد التصدير:</p>
-            <div class="copy-box ltr" style="max-width:560px;margin:0.8rem auto;text-align:left">${esc(state.copyBank.cliCmd)}</div>
-            <button type="button" class="primary" data-action="copy" data-copy-key="cliCmd">نسخ أمر التشغيل</button>
+          <div class="empty-state">
+            <h3 style="margin:0 0 0.4rem;color:var(--ink)">نشاط غير مُشخّص بعد في النسخة الثابتة</h3>
+            <p class="prose" style="margin:0 auto 0.85rem">لتشخيص هذا النشاط محلياً وإضافته للوحة، نفّذ الأمر التالي في الطرفية:</p>
+            <div class="copy-block ltr" style="margin:0 auto 0.9rem;text-align:left;max-width:620px">${esc(state.copyBank.cliCmd)}</div>
+            <button type="button" class="primary" data-action="copy" data-copy-key="cliCmd">${ICONS.copy} نسخ أمر التشغيل</button>
           </div>
         `;
       } else {
@@ -741,63 +938,67 @@
           <tr>
             <td data-label="التصنيف"><strong>${esc(d.category)}</strong></td>
             <td data-label="المطلوب">${esc(d.item_ar)}</td>
-            <td data-label="الكم شهرياً"><span class="badge b-amber">${esc(d.quantity_per_month)}</span></td>
-            <td data-label="كيف يُنفَّذ">${esc(d.how_executed_ar)}</td>
-            <td data-label="أداة الوكالة"><span class="badge b-blue">${esc(d.agency_tool)}</span></td>
+            <td data-label="الكم شهرياً"><span class="pill p-mod">${esc(d.quantity_per_month)}</span></td>
+            <td data-label="آلية التنفيذ">${esc(d.how_executed_ar)}</td>
+            <td data-label="أداة الوكالة"><span class="pill p-blue">${esc(d.agency_tool)}</span></td>
             <td data-label="المسؤول">${esc(d.owner_role)}</td>
           </tr>
         `).join('');
 
         const contentPillars = (plan.content_pillars_plan || []).map(cp => `
-          <div class="pillar-card">
-            <div style="display:flex;justify-content:space-between;font-weight:700">
+          <div class="pillar-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem">
               <span>${esc(cp.pillar_name_ar)}</span>
               <span style="color:var(--accent)">${cp.share_pct}%</span>
             </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cp.share_pct || 0)}%"></div></div>
-            <ul style="margin:0;padding-inline-start:1.1rem;font-size:0.82rem;color:var(--muted)">
+            <div class="alloc-track"><div class="alloc-fill" style="width:${Math.min(100, cp.share_pct || 0)}%"></div></div>
+            <ul style="margin:0;padding-inline-start:1.1rem;font-size:0.82rem;color:var(--ink-secondary)">
               ${(cp.example_topics_ar || []).map(t => `<li>${esc(t)}</li>`).join('')}
             </ul>
           </div>
         `).join('');
 
         tabPlanHtml = `
-          <div class="section-card">
-            <div class="promise-banner">
-              <div style="font-size:0.8rem;color:#fcd34d;font-weight:700">الوعد البيعي المقنع (Persuasion Promise):</div>
-              <div style="font-size:1.06rem;font-weight:800;margin-top:0.2rem">${esc(plan.persuasion_promise_ar || diagnosis.persuasion_promise_ar)}</div>
-              <div style="font-size:0.88rem;margin-top:0.45rem">${esc(plan.executive_diagnosis_ar || '')}</div>
-            </div>
-            ${forensic.visual_critique_ar ? `<div class="critique-box"><strong>نقد المدقق البصري (Agent #1):</strong><br>${esc(forensic.visual_critique_ar)}</div>` : ''}
-            <div style="margin-bottom:1.15rem">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
-                <strong>رسالة الاختراق البيعي الجاهزة (WhatsApp / DM / اجتماع):</strong>
-                <button type="button" class="primary" data-action="copy" data-copy-key="outreach">📋 نسخ الرسالة</button>
-              </div>
-              <div class="copy-box">${esc(plan.killer_outreach_message_ar || '')}</div>
-            </div>
-            <h4 id="deliverablesAnchor" style="margin:1.1rem 0 0.55rem">جدول المخرجات الشهرية المطلوبة (الكم والكيف + أداة الوكالة)</h4>
-            <div tabindex="0" role="region" aria-label="جدول المخرجات الشهرية" class="table-wrapper" style="margin-bottom:1.15rem">
-              <table>
-                <thead><tr><th>التصنيف</th><th>المطلوب للعميل</th><th>الكم شهرياً</th><th>كيف يُنفَّذ</th><th>أداة الوكالة</th><th>المسؤول</th></tr></thead>
-                <tbody>${delivRows}</tbody>
-              </table>
-            </div>
-            ${contentPillars ? `<h4 style="margin:1.1rem 0 0.55rem">مصفوفة ركائز المحتوى الشهرية</h4><div class="pillars-grid" style="margin-bottom:1.15rem">${contentPillars}</div>` : ''}
-            ${plan.spec_demo_25s_script_ar ? `
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
-                  <strong>سكريبت الفيديو التجريبي (25 ثانية بالعامية المصرية — جاهز لـ run_pipeline.py):</strong>
-                  <button type="button" data-action="copy" data-copy-key="script25">🎬 نسخ السكريبت</button>
-                </div>
-                <div class="copy-box">${esc(plan.spec_demo_25s_script_ar)}</div>
-              </div>
-            ` : ''}
+          <div class="promise-sheet">
+            <div class="label">الوعد البيعي المقنع (Persuasion Promise)</div>
+            <div class="statement">${esc(plan.persuasion_promise_ar || diagnosis.persuasion_promise_ar)}</div>
+            <p class="prose">${esc(plan.executive_diagnosis_ar || '')}</p>
           </div>
+
+          ${forensic.visual_critique_ar ? `
+            <div class="sheet">
+              <div class="section-heading"><span>نقد المدقق البصري الفعلي (Agent #1)</span></div>
+              <p class="prose">${esc(forensic.visual_critique_ar)}</p>
+            </div>
+          ` : ''}
+
+          <div class="section-heading">
+            <span>رسالة الاختراق البيعي الجاهزة (WhatsApp / DM / اجتماع)</span>
+            <button type="button" class="primary" data-action="copy" data-copy-key="outreach">${ICONS.copy} نسخ الرسالة</button>
+          </div>
+          <div class="copy-block">${esc(plan.killer_outreach_message_ar || '')}</div>
+
+          <div class="section-heading"><span>المخرجات الشهرية المطلوبة (الكم والكيف + توزيع الفريق)</span></div>
+          <div tabindex="0" role="region" aria-label="جدول المخرجات الشهرية" class="table-wrapper">
+            <table>
+              <thead><tr><th>التصنيف</th><th>المطلوب للعميل</th><th>الكم شهرياً</th><th>آلية التنفيذ</th><th>أداة الوكالة</th><th>المسؤول</th></tr></thead>
+              <tbody>${delivRows}</tbody>
+            </table>
+          </div>
+
+          ${contentPillars ? `<div class="section-heading"><span>مصفوفة ركائز المحتوى الشهرية</span></div><div class="pillars-list">${contentPillars}</div>` : ''}
+
+          ${plan.spec_demo_25s_script_ar ? `
+            <div class="section-heading">
+              <span>سكريبت الفيديو التجريبي (25 ثانية بالعامية المصرية)</span>
+              <button type="button" data-action="copy" data-copy-key="script25">${ICONS.video} نسخ السكريبت</button>
+            </div>
+            <div class="copy-block">${esc(plan.spec_demo_25s_script_ar)}</div>
+          ` : ''}
         `;
       }
 
-      /* Tab 2: A-to-Z Checklist */
+      /* Tab 2: A-to-Z Audit Ledger */
       let tabChecklistHtml = '';
       if (!diagnosis) {
         tabChecklistHtml = tabPlanHtml;
@@ -809,25 +1010,25 @@
           const rows = pil.checks.map(ch => {
             const res = resultMap[ch.code] || { status: 'UNKNOWN_NEEDS_CAPTURE', evidence_ar: 'غير متوفر في البيانات الحالية' };
             if (res.status === 'GAP_CRITICAL') pCrit++;
-            const [cls, label] = STATUS_BADGE[res.status] || ['b-slate', res.status];
+            const [cls, label] = STATUS_META[res.status] || ['p-unk', res.status];
             return `
-              <div class="check-row" data-status="${esc(res.status)}">
-                <div><span class="badge ${cls}">${label}</span></div>
+              <div class="audit-row" data-status="${esc(res.status)}">
+                <div><span class="pill ${cls}">${label}</span></div>
                 <div>
-                  <div style="font-weight:700;font-size:0.89rem">${esc(ch.title_ar)} <small class="ltr" style="color:var(--muted)">(${esc(ch.code)})</small></div>
-                  <div class="check-evidence">${esc(res.evidence_ar || '')}</div>
-                  ${res.status.startsWith('GAP_') ? `<div class="check-solution">الحل بالوكالة: ${esc(ch.agency_deliverable)} • (${esc(ch.owner_role)})</div>` : ''}
+                  <div class="audit-title">${esc(ch.title_ar)} <small class="ltr" style="color:var(--ink-muted);font-weight:500">(${esc(ch.code)})</small></div>
+                  <div class="audit-evidence">${esc(res.evidence_ar || '')}</div>
+                  ${res.status.startsWith('GAP_') ? `<div class="audit-fix">الحل بالوكالة: ${esc(ch.agency_deliverable)} — ${esc(ch.owner_role)}</div>` : ''}
                 </div>
               </div>
             `;
           }).join('');
           return `
-            <details class="pillar-block" open>
+            <details class="pillar-group" open>
               <summary>
                 <span>${esc(pil.title_ar)}</span>
-                <span style="display:flex;gap:0.4rem;align-items:center">
-                  ${pCrit ? `<span class="badge b-red">${pCrit} حرجة</span>` : `<span class="badge b-green">0 حرجة</span>`}
-                  <small style="color:var(--muted)">وزن ${Math.round(pil.weight * 100)}%</small>
+                <span style="display:flex;gap:0.45rem;align-items:center">
+                  ${pCrit ? `<span class="pill p-crit">${pCrit} حرجة</span>` : `<span class="pill p-pass">0 حرجة</span>`}
+                  <small style="color:var(--ink-muted);font-weight:500">وزن ${Math.round(pil.weight * 100)}%</small>
                 </span>
               </summary>
               ${rows}
@@ -836,105 +1037,98 @@
         }).join('');
 
         tabChecklistHtml = `
-          <div class="section-card">
-            <div class="section-title">
-              <span>مقارنة العميل بقائمة الصورة المثالية (A-to-Z — 26 بنداً)</span>
-              <div style="display:flex;gap:0.35rem;flex-wrap:wrap" id="checklistFilterBar">
-                <button type="button" class="active" data-action="filter-checklist" data-status="ALL">الكل (26)</button>
-                <button type="button" data-action="filter-checklist" data-status="GAP_CRITICAL">حرجة (${diagnosis.critical_gaps_count})</button>
-                <button type="button" data-action="filter-checklist" data-status="GAP_MODERATE">متوسطة (${diagnosis.moderate_gaps_count})</button>
-                <button type="button" data-action="filter-checklist" data-status="PASS">متحقق (${diagnosis.passed_checks_count})</button>
-                <button type="button" data-action="filter-checklist" data-status="UNKNOWN_NEEDS_CAPTURE">غير مرصود (${diagnosis.unknown_checks_count})</button>
-              </div>
+          <div class="section-heading" style="margin-top:0">
+            <span>سجل التدقيق الشامل مقابل الصورة المثالية (26 بنداً)</span>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap" id="checklistFilterBar">
+              <button type="button" class="active" data-action="filter-checklist" data-status="ALL">الكل (26)</button>
+              <button type="button" data-action="filter-checklist" data-status="GAP_CRITICAL">حرجة (${diagnosis.critical_gaps_count})</button>
+              <button type="button" data-action="filter-checklist" data-status="GAP_MODERATE">متوسطة (${diagnosis.moderate_gaps_count})</button>
+              <button type="button" data-action="filter-checklist" data-status="PASS">متحقق (${diagnosis.passed_checks_count})</button>
+              <button type="button" data-action="filter-checklist" data-status="UNKNOWN_NEEDS_CAPTURE">غير مرصود (${diagnosis.unknown_checks_count})</button>
             </div>
-            <div id="checklistContainer">${pillarsHtml}</div>
           </div>
+          <div id="checklistContainer">${pillarsHtml}</div>
         `;
       }
 
-      /* Tab 3: Visual Gallery & Algorithmic KPIs */
-      const platCards = platforms.map(pm => {
+      /* Tab 3: KPI Ledger & Studio Proof Gallery */
+      const platCells = platforms.map(pm => {
         const vfrPct = pm.views_to_followers_ratio != null ? (pm.views_to_followers_ratio * 100).toFixed(1) + '%' : '—';
         const erPct = pm.engagement_rate_30d != null ? (pm.engagement_rate_30d * 100).toFixed(2) + '%' : '—';
         return `
-          <div class="metric-box">
-            <small>منصة ${esc(pm.platform.toUpperCase())} — متابعون</small>
-            <strong>${fmtNum(pm.followers_count)}</strong>
-            <small style="margin-top:0.3rem">خمول: ${pm.days_since_last_post ?? '—'} يوم | 30d: ${pm.posts_last_30d ?? '—'} بوست (${pm.reels_last_30d ?? '—'} ريل)</small>
-            <small class="ltr">VFR: ${vfrPct} | ER: ${erPct} | Reel×: ${pm.reel_vs_static_reach_multiplier ?? '—'}</small>
+          <div class="kpi-cell">
+            <small>منصة ${esc(pm.platform.toUpperCase())}</small>
+            <strong>${fmtNum(pm.followers_count)} متابع</strong>
+            <div class="sub">خمول: ${pm.days_since_last_post ?? '—'} يوم • 30d: ${pm.posts_last_30d ?? '—'} بوست (${pm.reels_last_30d ?? '—'} ريل)</div>
+            <div class="sub ltr">VFR: ${vfrPct} | ER: ${erPct} | Reel×: ${pm.reel_vs_static_reach_multiplier ?? '—'}</div>
           </div>
         `;
       }).join('');
 
       const galleryHtml = localImages.length ? `
-        <div class="visual-gallery">
+        <div class="proof-grid">
           ${localImages.map((a, idx) => `
-            <button type="button" class="visual-item" data-action="lightbox" data-img-idx="${idx}">
+            <button type="button" class="proof-frame" data-action="lightbox" data-img-idx="${idx}">
               <img src="${esc(a.resolvedUrl)}" alt="${esc(a.asset_type)}" loading="lazy" />
-              <span>${esc(a.asset_type)}</span>
+              <figcaption><span>${esc(a.asset_type)}</span><span style="color:var(--accent)">تكبير</span></figcaption>
             </button>
           `).join('')}
         </div>
-      ` : `<div style="color:var(--muted);font-size:0.88rem">لا توجد صور محلية محفوظة لهذا العميل بعد.</div>`;
+      ` : `<div class="empty-state">لا توجد أصول بصرية محلية محفوظة لهذا النشاط بعد.</div>`;
+
+      let pixelLabel = '—';
+      if (metrics.pixel_types_json) {
+        try {
+          const parsed = JSON.parse(metrics.pixel_types_json);
+          pixelLabel = Array.isArray(parsed) && parsed.length ? parsed.join(' · ') : String(metrics.pixel_types_json);
+        } catch (_) { pixelLabel = String(metrics.pixel_types_json); }
+      }
 
       const tabMediaHtml = `
-        <div class="section-card">
-          <h3 class="section-title">المؤشرات الرقمية والخوارزمية المرصودة</h3>
-          <div class="metrics-grid">
-            <div class="metric-box"><small>تقييم جوجل</small><strong>${metrics.google_rating ?? '—'} ★</strong><small>${fmtNum(metrics.google_review_count)} مراجعة</small></div>
-            <div class="metric-box"><small>الإعلانات الممولة النشطة</small><strong>${metrics.active_ads_count ?? 'غير مرصود'}</strong><small>أقدم إعلان: ${metrics.longest_active_ad_days ?? '—'} يوم | فيديو: ${metrics.ad_video_share_pct ?? '—'}%</small></div>
-            <div class="metric-box"><small>تتبع الموقع (Pixel)</small><strong>${metrics.has_tracking_pixel === 1 ? 'موجود ✓' : (metrics.has_tracking_pixel === 0 ? 'غائب ✗' : 'لا يوجد/غير مرصود')}</strong><small class="ltr">${esc(metrics.pixel_types_json || '')}</small></div>
-            ${platCards}
-          </div>
+        <div class="section-heading" style="margin-top:0"><span>سجل المؤشرات الرقمية والخوارزمية</span></div>
+        <div class="kpi-ledger">
+          <div class="kpi-cell"><small>تقييم خرائط جوجل</small><strong>${metrics.google_rating ?? '—'} / 5</strong><div class="sub">${fmtNum(metrics.google_review_count)} مراجعة</div></div>
+          <div class="kpi-cell"><small>الإعلانات الممولة النشطة</small><strong>${metrics.active_ads_count ?? 'غير مرصود'}</strong><div class="sub">أقدم إعلان: ${metrics.longest_active_ad_days ?? '—'} يوم • فيديو: ${metrics.ad_video_share_pct ?? '—'}%</div></div>
+          <div class="kpi-cell"><small>تتبع الموقع (Pixel)</small><strong>${metrics.has_tracking_pixel === 1 ? 'مُثبّت' : (metrics.has_tracking_pixel === 0 ? 'غائب' : 'غير مرصود')}</strong><div class="sub ltr">${esc(pixelLabel)}</div></div>
+          ${platCells}
         </div>
-        <div class="section-card">
-          <h3 class="section-title">معرض الأصول البصرية الحقيقية (${localImages.length} صورة — اضغط للتكبير والتنقل)</h3>
-          ${galleryHtml}
-        </div>
+        <div class="section-heading"><span>لوحة الأصول البصرية الحقيقية (${localImages.length} صورة)</span></div>
+        ${galleryHtml}
       `;
 
       pane.innerHTML = `
-        <div class="section-card">
-          <div class="hero-header">
-            <div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap">
-                <span class="badge b-blue ltr">${esc(lead.lead_id)}</span>
-                <span class="badge b-slate">${VERTICAL_AR[lead.vertical] || esc(lead.vertical)}</span>
-                ${lead.page_created_year ? `<span class="badge b-slate">منذ ${lead.page_created_year}</span>` : ''}
-                ${pkg ? `<span class="badge ${pkg[0]}">${pkg[1]}</span>` : ''}
+        <div class="masthead">
+          <div class="masthead-top">
+            <div style="flex:1;min-width:260px">
+              <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">
+                <span class="pill p-blue ltr">${esc(lead.lead_id)}</span>
+                <span class="pill p-unk">${VERTICAL_AR[lead.vertical] || esc(lead.vertical)}</span>
+                ${lead.page_created_year ? `<span class="pill p-unk">تأسست ${lead.page_created_year}</span>` : ''}
+                ${pkg ? `<span class="pill ${pkg[0]}">${pkg[1]}</span>` : ''}
               </div>
-              <h2 style="margin:0.45rem 0 0.2rem;font-size:1.35rem">${esc(lead.business_name)}</h2>
-              <div style="color:var(--muted);font-size:0.85rem">
-                ${esc(lead.city_area || 'بنها، القليوبية')}
-                ${lead.phone ? ` • ☎ <span class="ltr">${esc(lead.phone)}</span>` : ''}
+              <h2>${esc(lead.business_name)}</h2>
+              <div class="masthead-meta">
+                <span>${ICONS.pin} ${esc(lead.city_area || 'بنها، القليوبية')}</span>
+                ${lead.phone ? `<span>• ${ICONS.phone} <span class="ltr">${esc(lead.phone)}</span></span>` : ''}
               </div>
-              <div class="hero-links">${links}</div>
+              <div class="ext-links">${links}</div>
             </div>
-            <div class="ring-card">
-              ${renderSvgRing(diagnosis ? diagnosis.ideal_readiness_score : null)}
-              ${diagnosis ? `
-                <div style="font-size:0.77rem;line-height:1.75">
-                  <div><span class="badge b-red">${diagnosis.critical_gaps_count} حرجة</span></div>
-                  <div><span class="badge b-amber">${diagnosis.moderate_gaps_count} متوسطة</span></div>
-                  <div><span class="badge b-green">${diagnosis.passed_checks_count} ✓</span> <span class="badge b-slate">${diagnosis.unknown_checks_count}؟</span></div>
-                </div>
-              ` : `<div style="font-size:0.8rem;color:var(--muted)">غير مُشخّص<br>بعد</div>`}
-            </div>
+            ${renderReadinessMeter(diagnosis)}
           </div>
           ${diagnosis ? `
-            <div class="quick-actions">
-              <button type="button" class="primary" data-action="copy" data-copy-key="outreach">📋 نسخ رسالة الاختراق البيعي</button>
-              <button type="button" data-action="copy" data-copy-key="script25">🎬 نسخ سكريبت الـ 25 ثانية</button>
-              <button type="button" data-action="profile-tab" data-ptab="checklist">✅ فجوات A-to-Z (${diagnosis.critical_gaps_count} حرجة)</button>
-              <button type="button" data-action="profile-tab" data-ptab="media">🖼 المعرض والمؤشرات (${localImages.length})</button>
+            <div class="action-strip">
+              <button type="button" class="primary" data-action="copy" data-copy-key="outreach">${ICONS.copy} نسخ رسالة الاختراق البيعي</button>
+              <button type="button" data-action="copy" data-copy-key="script25">${ICONS.video} نسخ سكريبت الـ 25 ثانية</button>
+              <button type="button" data-action="profile-tab" data-ptab="checklist">${ICONS.check} فجوات A-to-Z (${diagnosis.critical_gaps_count} حرجة)</button>
+              <button type="button" data-action="profile-tab" data-ptab="media">${ICONS.img} المعرض والمؤشرات (${localImages.length})</button>
             </div>
           ` : ''}
         </div>
 
-        <div class="sub-tabs" role="tablist" aria-label="أقسام بروفايل العميل">
-          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'plan'}" class="${state.activeProfileTab === 'plan' ? 'active' : ''}" data-action="profile-tab" data-ptab="plan">🎯 الملخص وخطة المخرج (الكم والكيف)</button>
-          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'checklist'}" class="${state.activeProfileTab === 'checklist' ? 'active' : ''}" data-action="profile-tab" data-ptab="checklist">✅ قائمة A-to-Z (26 بنداً)</button>
-          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'media'}" class="${state.activeProfileTab === 'media' ? 'active' : ''}" data-action="profile-tab" data-ptab="media">🖼 المعرض والمؤشرات الخوارزمية (${localImages.length})</button>
+        <div class="underline-tabs" role="tablist" aria-label="أقسام بروفايل العميل">
+          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'plan'}" class="${state.activeProfileTab === 'plan' ? 'active' : ''}" data-action="profile-tab" data-ptab="plan">خطة المخرج والكم والكيف</button>
+          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'checklist'}" class="${state.activeProfileTab === 'checklist' ? 'active' : ''}" data-action="profile-tab" data-ptab="checklist">تدقيق A-to-Z (26 بنداً)</button>
+          <button type="button" role="tab" aria-selected="${state.activeProfileTab === 'media'}" class="${state.activeProfileTab === 'media' ? 'active' : ''}" data-action="profile-tab" data-ptab="media">الأصول البصرية والمؤشرات (${localImages.length})</button>
         </div>
 
         <div id="ptab-plan" class="${state.activeProfileTab === 'plan' ? '' : 'hidden'}">${tabPlanHtml}</div>
@@ -949,7 +1143,7 @@
         const el = document.getElementById(`ptab-${k}`);
         if (el) el.classList.toggle('hidden', k !== tab);
       });
-      document.querySelectorAll('.sub-tabs [data-action="profile-tab"]').forEach(b => {
+      document.querySelectorAll('.underline-tabs [data-action="profile-tab"]').forEach(b => {
         const active = b.dataset.ptab === tab;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
@@ -962,26 +1156,25 @@
       const tot = Math.max(1, m.diagnosed_total || 1);
       const pilFilter = document.getElementById('marketPillarFilter').value;
 
-      /* Top 3 Agency Priorities Banner */
       const top3 = (m.gap_ranking || []).slice(0, 3);
       document.getElementById('top3Priorities').innerHTML = top3.map((g, i) => {
         const gapPct = Math.round(((g.critical + g.moderate) / tot) * 100);
         return `
-          <div class="top3-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
-              <span class="badge b-red">أولوية الوكالة #${i + 1}</span>
-              <strong style="font-size:1.25rem;color:#fca5a5">${gapPct}% من السوق</strong>
+          <div class="priority-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="pill p-crit">أولوية السوق #${i + 1}</span>
+              <strong style="font-size:1.25rem;color:var(--crit)">${gapPct}%</strong>
             </div>
-            <div style="font-weight:800;margin:0.45rem 0 0.25rem">${esc(g.title_ar)}</div>
-            <div style="font-size:0.8rem;color:#fcd34d">الحل: ${esc(g.agency_deliverable)}</div>
-            <div style="font-size:0.75rem;color:var(--muted);margin-top:0.35rem">${g.critical} حرجة • ${g.moderate} متوسطة • المسؤول: ${esc(g.owner_role)}</div>
+            <div style="font-weight:700;margin:0.5rem 0 0.25rem;color:var(--ink)">${esc(g.title_ar)}</div>
+            <div style="font-size:0.8rem;color:var(--accent);font-weight:600">${esc(g.agency_deliverable)}</div>
+            <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.35rem">${g.critical} حرجة • ${g.moderate} متوسطة • ${esc(g.owner_role)}</div>
           </div>
         `;
       }).join('');
 
       document.getElementById('pkgDistribution').innerHTML = Object.entries(m.package_distribution || {}).map(([k, v]) => {
-        const [cls, lbl] = PKG_BADGE[k] || ['b-slate', k];
-        return `<span class="badge ${cls}">${lbl}: ${v} عميل</span>`;
+        const [cls, lbl] = PKG_META[k] || ['p-unk', k];
+        return `<span class="pill ${cls}">${lbl}: ${v}</span>`;
       }).join('');
 
       const rows = (m.gap_ranking || []).filter(g => pilFilter === 'all' || g.pillar_id === pilFilter);
@@ -989,30 +1182,24 @@
         const cPct = Math.round((g.critical / tot) * 100);
         const mPct = Math.round((g.moderate / tot) * 100);
         const pPct = Math.round((g.passed / tot) * 100);
-        const gapPct = cPct + mPct;
         return `
           <tr>
-            <td data-label="الفجوة"><strong>${esc(g.title_ar)}</strong><br><small style="color:var(--muted)">${esc(g.pillar_title_ar)} • <span class="ltr">${esc(g.code)}</span></small></td>
+            <td data-label="الفجوة"><strong>${esc(g.title_ar)}</strong><br><small style="color:var(--ink-muted)">${esc(g.pillar_title_ar)} • <span class="ltr">${esc(g.code)}</span></small></td>
             <td data-label="نسبة الفجوة">
-              <strong>${gapPct}%</strong>
-              <div class="stacked-bar" title="حرجة ${cPct}% | متوسطة ${mPct}% | متحقق ${pPct}%">
-                <div class="seg-crit" style="width:${cPct}%"></div>
-                <div class="seg-mod" style="width:${mPct}%"></div>
-                <div class="seg-pass" style="width:${pPct}%"></div>
-              </div>
+              <strong>${cPct + mPct}%</strong>
+              <div class="stacked-bar"><div class="m-crit" style="width:${cPct}%"></div><div class="m-mod" style="width:${mPct}%"></div><div class="m-pass" style="width:${pPct}%"></div></div>
             </td>
-            <td data-label="حرجة"><span class="badge b-red">${g.critical}</span></td>
-            <td data-label="متوسطة"><span class="badge b-amber">${g.moderate}</span></td>
-            <td data-label="متحقق"><span class="badge b-green">${g.passed}</span></td>
-            <td data-label="غير مرصود"><span class="badge b-slate">${g.unknown}</span></td>
-            <td data-label="الحل بالوكالة" style="color:#fcd34d">${esc(g.agency_deliverable)}</td>
+            <td data-label="حرجة"><span class="pill p-crit">${g.critical}</span></td>
+            <td data-label="متوسطة"><span class="pill p-mod">${g.moderate}</span></td>
+            <td data-label="متحقق"><span class="pill p-pass">${g.passed}</span></td>
+            <td data-label="غير مرصود"><span class="pill p-unk">${g.unknown}</span></td>
+            <td data-label="الحل بالوكالة" style="color:var(--accent);font-weight:600">${esc(g.agency_deliverable)}</td>
             <td data-label="المسؤول">${esc(g.owner_role)}</td>
           </tr>
         `;
       }).join('');
     }
 
-    /* Single Delegated Event Handler (Zero inline onclick XSS risk!) */
     document.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -1052,8 +1239,7 @@
       } else if (act === 'profile-tab') {
         switchProfileTab(btn.dataset.ptab);
       } else if (act === 'copy') {
-        const txt = state.copyBank[btn.dataset.copyKey] || '';
-        copyToClipboard(txt, btn.dataset.copyKey === 'script25' ? 'تم نسخ سكريبت الـ 25 ثانية ✓' : 'تم النسخ بنجاح ✓');
+        copyToClipboard(state.copyBank[btn.dataset.copyKey] || '', btn.dataset.copyKey === 'script25' ? 'تم نسخ سكريبت الـ 25 ثانية' : 'تم النسخ بنجاح');
       } else if (act === 'lightbox') {
         showLightboxIndex(Number(btn.dataset.imgIdx || 0));
       } else if (act === 'lb-prev') {
@@ -1063,32 +1249,24 @@
       } else if (act === 'filter-checklist') {
         const st = btn.dataset.status;
         document.querySelectorAll('#checklistFilterBar button').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('#checklistContainer details.pillar-block').forEach(block => {
-          let visibleCount = 0;
-          block.querySelectorAll('.check-row').forEach(row => {
+        document.querySelectorAll('#checklistContainer details.pillar-group').forEach(block => {
+          let vis = 0;
+          block.querySelectorAll('.audit-row').forEach(row => {
             const hide = st !== 'ALL' && row.dataset.status !== st;
             row.classList.toggle('hidden', hide);
-            if (!hide) visibleCount++;
+            if (!hide) vis++;
           });
-          block.classList.toggle('hidden', visibleCount === 0);
+          block.classList.toggle('hidden', vis === 0);
         });
       } else if (act === 'diagnose') {
         const lid = btn.dataset.leadId;
         btn.disabled = true;
-        btn.textContent = 'جارٍ تشغيل الوكيلين (30-50 ثانية)...';
+        btn.textContent = 'جارٍ تشغيل الوكيلين...';
         try {
           const res = await fetch(`./api/diagnose/${encodeURIComponent(lid)}`, { method: 'POST' }).then(r => r.json());
-          if (res.ok && res.detail) {
-            showToast(`تم تشخيص ${lid} بنجاح ✓`, 'success');
-            await bootstrap(lid);
-          } else {
-            showToast('فشل التشخيص: ' + (res.error || 'خطأ غير معروف'), 'error');
-            btn.disabled = false; btn.textContent = 'إعادة المحاولة';
-          }
-        } catch (err) {
-          showToast('خطأ اتصال: ' + err.message, 'error');
-          btn.disabled = false; btn.textContent = 'إعادة المحاولة';
-        }
+          if (res.ok && res.detail) { showToast(`تم تشخيص ${lid} بنجاح`); await bootstrap(lid); }
+          else { showToast('فشل التشخيص: ' + (res.error || 'خطأ غير معروف'), 'error'); btn.disabled = false; btn.textContent = 'إعادة المحاولة'; }
+        } catch (err) { showToast('خطأ اتصال: ' + err.message, 'error'); btn.disabled = false; btn.textContent = 'إعادة المحاولة'; }
       }
     });
 
@@ -1107,30 +1285,25 @@
         return;
       }
       if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-        document.getElementById('searchInput').focus();
+        e.preventDefault(); document.getElementById('searchInput').focus();
       }
     });
 
     async function bootstrap(preferLeadId = null) {
       await DataClient.detectMode();
       const mb = document.getElementById('modeBadge');
-      if (state.mode === 'api') {
-        mb.className = 'badge b-green'; mb.textContent = '🟢 محلي مباشر (Live AI)';
-      } else {
-        mb.className = 'badge b-blue'; mb.textContent = '🌐 نسخة ثابتة (GitHub Pages)';
-      }
+      mb.innerHTML = state.mode === 'api'
+        ? '<span class="dot live"></span> خادم محلي مباشر'
+        : '<span class="dot static"></span> GitHub Pages';
       try {
         const [summary, checklist, leads] = await Promise.all([DataClient.summary(), DataClient.checklist(), DataClient.leads()]);
-        state.summary = summary;
-        state.checklist = checklist;
-        state.allLeads = leads;
+        state.summary = summary; state.checklist = checklist; state.allLeads = leads;
 
         document.getElementById('kpiRibbon').innerHTML = `
-          <div class="kpi-pill">الأنشطة <strong>${fmtNum(summary.total_leads)}</strong></div>
-          <div class="kpi-pill">مُشخّصون <strong style="color:#10b981">${fmtNum(summary.diagnosed_profiles)}</strong></div>
-          <div class="kpi-pill">صور حقيقية <strong style="color:#f59e0b">${fmtNum(summary.local_visuals)}</strong></div>
-          <div class="kpi-pill">متوسط المثالية <strong>${summary.avg_ideal_readiness ?? '—'}%</strong></div>
+          <div class="stat-inline">الأنشطة <strong>${fmtNum(summary.total_leads)}</strong></div>
+          <div class="stat-inline">مُشخّصون <strong>${fmtNum(summary.diagnosed_profiles)}</strong></div>
+          <div class="stat-inline">صور حقيقية <strong>${fmtNum(summary.local_visuals)}</strong></div>
+          <div class="stat-inline">متوسط المثالية <strong>${summary.avg_ideal_readiness ?? '—'}%</strong></div>
         `;
         document.getElementById('scDiagnosed').textContent = `المُشخّصون (${summary.diagnosed_profiles})`;
         document.getElementById('scTop40').textContent = `أقوى 40 (${summary.shortlisted_top})`;
@@ -1144,7 +1317,7 @@
         const target = preferLeadId || (filtered[0] && filtered[0].lead_id);
         if (target) selectLead(target);
       } catch (err) {
-        document.getElementById('detailPane').innerHTML = `<div class="empty-state">تعذر تحميل بيانات النظام: ${esc(err.message)}</div>`;
+        document.getElementById('detailPane').innerHTML = `<div class="empty-state">تعذر تحميل البيانات: ${esc(err.message)}</div>`;
       }
     }
 
