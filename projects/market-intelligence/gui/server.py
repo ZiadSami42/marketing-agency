@@ -18,10 +18,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = ROOT_DIR.parents[1]
 GUI_DIR = Path(__file__).resolve().parent
 DB_PATH = ROOT_DIR / "data" / "curated" / "agency_intel.db"
 RAW_DIR = ROOT_DIR / "data" / "raw"
-CHECKLIST_PATH = ROOT_DIR / "arsenal" / "phase_02_diagnosis" / "ideal_brand_checklist.json"
+CHECKLIST_PATH = REPO_ROOT / "arsenal" / "phase_02_diagnosis" / "ideal_brand_checklist.json"
 
 LEAD_ID_RE = re.compile(r"^[A-Za-z0-9_-]{2,64}$")
 

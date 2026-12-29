@@ -39,24 +39,24 @@ flowchart LR
 
 ---
 
-## 2. الهيكل التنظيمي للمشروع (Workspace Architecture)
+## 2. الهيكل التنظيمي للمشروع (Agency Monorepo Architecture)
 
 ```text
 marketing-agency/
 ├── GEMINI.md                     # دستور وهوية الوكيل الاستراتيجي
-├── .env / .env.example           # مفاتيح API (محمية بـ .gitignore)
-├── docs/                         # التوثيق التأسيسي الحي للشركة + docs/reference/
-├── config/                       # إعدادات التوجيه التقني (model_router.json)
-├── arsenal/                      # مجلد مستقل لكل مرحلة عند دخولها فقط
+├── README.md                     # الدليل الشامل لمستودع تأسيس الوكالة
+├── .env / .env.example           # مفاتيح API المشتركة (محمية بـ .gitignore)
+├── docs/                         # التوثيق التأسيسي الحي + docs/academy/ + docs/reference/
+├── arsenal/                      # مجلد معزول لكل مرحلة عند دخولها فقط
 │   ├── README.md
-│   └── phase_01_intelligence/    # مخططات ومعايير وبرومبتات المرحلة 1 فقط
-├── data/                         # فصل الطبقات حسب المعمارية المرجعية
-│   ├── raw/                      # لقطات خام غير قابلة للتعديل (WORM)
-│   ├── curated/                  # قاعدة البيانات التحليلية (agency_intel.db)
-│   └── quarantine/               # حجر أي بيانات مخالفة للمخطط (Schema Drift)
-└── src/                          # الكود التنفيذي المعياري
-    ├── core/                     # env_loader + smoke_test
-    ├── db/                       # schema.sql + init_db + repository
-    ├── collectors/               # مجمّعات المصادر المتعددة
-    └── analyzers/                # model_client + dossier_auditor
+│   ├── phase_01_intelligence/    # مخطط الدوسيه، قاموس البيانات، المواصفة الرياضية
+│   └── phase_02_diagnosis/       # القائمة المعيارية الشاملة للصورة المثالية (26 بنداً)
+└── projects/                     # مشاريع وتطبيقات الوكالة التقنية المعزولة
+    ├── README.md
+    └── market-intelligence/      # المشروع #1: الاستخبارات، التحليل ثنائي الوكلاء، وواجهة البروفايلات
+        ├── config/               # model_router.json
+        ├── data/                 # raw/ (WORM) + curated/agency_intel.db + quarantine/
+        ├── gui/                  # server.py + index.html
+        ├── scripts/              # build_gh_pages.py
+        └── src/                  # core/ + db/ + collectors/ + analyzers/
 ```

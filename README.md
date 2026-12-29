@@ -1,37 +1,49 @@
-# GAP-HUNTER OS — AI Marketing Agency Intelligence Platform
+# Marketing Agency — المستودع الشامل لتأسيس وبناء الوكالة
 
-منصة استخبارات تسويقية وتشخيص فجوات بصرية وخوارزمية لوكالة تسويق حديثة تعمل بنموذج **Human-in-the-Loop** والأتمتة التدريجية.
-
-## الواجهة التفاعلية المباشرة (GitHub Pages)
-تتيح للفريق تصفح بروفايلات **222 نشاطاً حقيقياً في بنها**، معاينة الأصول البصرية المحفوظة، مقارنة كل براند مقابل **القائمة المثالية من الألف للياء (26 بنداً / 6 ركائز)**، وقراءة خطة المخرج التسويقي (الكم والكيف، رسالة الاختراق البيعي، وسكريبت الفيديو التجريبي 25 ثانية).
-
-- **الرابط المباشر:** `https://ZiadSami42.github.io/marketing-agency-intel/`
+المستودع الرسمي الشامل (**Monorepo**) لجميع وثائق التأسيس، الأكاديمية العلمية، الترسانة المعيارية، والمشاريع التقنية لوكالة تسويق حديثة قائمة على اكتشاف الفجوات البصرية والأتمتة التدريجية (**Human-in-the-Loop**).
 
 ---
 
-## المعمارية والملفات الأساسية
-- **`docs/`:** التوثيق التأسيسي الحي للشركة ([docs/README.md](docs/README.md)) — الرؤية والثوابت، Pipeline العمليات، رادار الأدوات والنماذج، وسجل الاكتشافات والتجربة والخطأ.
-- **`arsenal/`:** الترسانة المعزولة حسب المراحل (`phase_01_intelligence/` و`phase_02_diagnosis/`).
-- **`src/db/`:** قاعدة بيانات `SQLite WAL` قابلة للتوسع (12 جدولاً + 4 Views + سلاسل زمنية + ترحيلات `v001..v003`).
-- **`src/collectors/`:** مجمّعات متعددة المصادر (`Serper Maps/Search`، `Egypt Directories`، `Website Inspector`، `Playwright Chromium`، `Apify FB/IG/Ads`، `YouTube API v3`).
-- **`src/analyzers/`:**
-  - `candidate_ranker.py` & `kpi_calculator.py` — خوارزمية الفرز الرياضي (`Empirical Bayes + log1p + Gated VoI + Vertical Stratification`) ومؤشرات الأداء الخوارزمي.
-  - `two_stage_analyst.py` — محرك التشخيص ثنائي الوكلاء (المدقق البصري + المخرج التسويقي) مع قاطع دائرة وتدوير مفاتيح `Gemini` و`OpenRouter :free`.
-- **`gui/`:** واجهة تصفح البروفايلات بالعربية (`RTL`) — تعمل بوضع مزدوج (خادم محلي مباشر `gui/server.py` أو نسخة ثابتة على GitHub Pages عبر `scripts/build_gh_pages.py`).
+## الروابط السريعة للفريق
+- **الواجهة التفاعلية لرادار السوق وبروفايلات العملاء (GitHub Pages):** https://ziadsami42.github.io/marketing-agency/
+- **فهرس وثائق التأسيس والاستراتيجية:** [docs/README.md](docs/README.md)
+- **أكاديمية المعرفة التأسيسية (7 أدلة علمية وعملية):** [docs/academy/README.md](docs/academy/README.md)
+- **دليل مشاريع الوكالة التقنية:** [projects/README.md](projects/README.md)
+- **الترسانة المعيارية حسب المراحل:** [arsenal/README.md](arsenal/README.md)
 
 ---
 
-## التشغيل المحلي للفريق
-```bash
-# 1. نسخ ملف البيئة وإضافة المفاتيح الخاصة بك (لا يُرفع .env أبداً على GitHub)
-cp .env.example .env
+## الهيكل العام للمستودع (Monorepo Architecture)
 
-# 2. تهيئة قاعدة البيانات وتشغيل الواجهة المحلية المباشرة
-python3 src/db/init_db.py
-python3 gui/server.py --port 8787
+```text
+marketing-agency/
+├── GEMINI.md                          # دستور وهوية الوكيل الاستراتيجي
+├── .env.example                       # قالب مفاتيح API المشتركة (لا يُرفع .env أبداً)
+├── docs/                              # التوثيق التأسيسي الحي للشركة
+│   ├── 01_VISION_AND_CONSTANTS.md     # الرؤية، الفريق، الثوابت والفرضيات
+│   ├── 02_OPERATIONAL_PIPELINE.md     # Pipeline عمليات الوكالة (5 مراحل تراكمية)
+│   ├── 03_TOOLS_AND_MODELS_RADAR.md   # رادار الأدوات ومصادر البيانات والنماذج
+│   ├── 04_DISCOVERY_LOG.md            # سجل الاكتشافات والتجربة والخطأ
+│   ├── 05_SERVICE_CATALOG_AND_LADDER.md # تفكيك 20 مهمة ذرية وسُلّم الباقات
+│   ├── academy/                       # الأكاديمية العلمية والعملية للفريق (7 مجلدات)
+│   └── reference/                     # المراجع التقنية والوثائق الخام
+├── arsenal/                           # المخططات والقوالب القياسية المعزولة لكل مرحلة
+│   ├── phase_01_intelligence/         # مخطط الدوسيه، قاموس البيانات، المواصفة الرياضية
+│   └── phase_02_diagnosis/            # القائمة المثالية الشاملة (26 بنداً / 6 ركائز)
+└── projects/                          # مشاريع وتطبيقات الوكالة التقنية المستقلة
+    ├── README.md                      # فهرس المشاريع النشطة والمخططة
+    └── market-intelligence/           # المشروع #1: رادار السوق، التشخيص ثنائي الوكلاء، وواجهة البروفايلات
 ```
 
-لإعادة بناء النسخة الثابتة وتحديث GitHub Pages بعد تشخيص عملاء جدد:
+---
+
+## التشغيل السريع للفريق محلياً
 ```bash
-python3 scripts/build_gh_pages.py
+# 1. إعداد ملف المفاتيح في جذر المستودع (مشترك بين جميع المشاريع)
+cp .env.example .env
+
+# 2. تشغيل مشروع الاستخبارات السوقية وواجهة البروفايلات المحلية
+cd projects/market-intelligence
+python3 src/db/init_db.py
+python3 gui/server.py --port 8787
 ```

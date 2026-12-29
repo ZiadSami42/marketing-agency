@@ -422,7 +422,7 @@ def sample_probe_tiktok_videos(repo: IntelRepository, max_downloads: int = 5) ->
         (max_downloads,),
     ).fetchall()
     probed = 0
-    ytdlp_bin = str(ROOT_DIR / ".venv" / "bin" / "yt-dlp")
+    ytdlp_bin = str(ROOT_DIR.parents[1] / ".venv" / "bin" / "yt-dlp")
     for r in rows:
         lid = r["lead_id"]
         dest = RAW_DIR / lid / "visuals" / f"{r['asset_id']}.mp4"

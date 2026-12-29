@@ -35,7 +35,7 @@ from src.analyzers.model_client import ModelResponse, ModelRouterClient
 from src.db.init_db import DB_PATH, init_db
 from src.db.repository import IntelRepository, utc_now_iso
 
-CHECKLIST_PATH = ROOT_DIR / "arsenal" / "phase_02_diagnosis" / "ideal_brand_checklist.json"
+CHECKLIST_PATH = ROOT_DIR.parents[1] / "arsenal" / "phase_02_diagnosis" / "ideal_brand_checklist.json"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 MAX_IMAGE_BYTES = 3_000_000
 MIN_IMAGE_BYTES = 500

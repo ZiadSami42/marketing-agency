@@ -6,11 +6,15 @@ import os
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+REPO_ROOT = ROOT_DIR.parents[1]
 
 
 def load_env(env_path: Path | None = None, override: bool = False) -> dict[str, str]:
     """Load key=value pairs from .env into os.environ without printing secrets."""
-    target = env_path or (ROOT_DIR / ".env")
+    if env_path is not None:
+        target = env_path
+    else:
+        target = (ROOT_DIR / ".env") if (ROOT_DIR / ".env").exists() else (REPO_ROOT / ".env")
     loaded: dict[str, str] = {}
     if not target.exists():
         return loaded

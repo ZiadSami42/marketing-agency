@@ -2,17 +2,17 @@
 .env
 *.key
 
-# Local data stores & raw captures
+# Local data stores & raw captures (monorepo projects)
 data/raw/*
-!data/raw/.gitkeep
-data/curated/*.db
-data/curated/*.db-wal
-data/curated/*.db-shm
+data/curated/*.db*
 data/quarantine/*
-!data/quarantine/.gitkeep
+projects/*/data/raw/*
+projects/*/data/curated/*.db*
+projects/*/data/quarantine/*
 
 # Build / static Pages staging
 gh_pages_dist/
+projects/*/gh_pages_dist/
 
 # Python
 __pycache__/
