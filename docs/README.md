@@ -10,6 +10,7 @@
 | [03_TOOLS_AND_MODELS_RADAR.md](file:///home/ubuntu/projects/marketing-agency/docs/03_TOOLS_AND_MODELS_RADAR.md) | رادار الأدوات ومصادر البيانات والنماذج (`Verified` / `Experimental` / `Deprecated`). | فور اختبار أي أداة أو مصدر بيانات أو نموذج جديد. |
 | [04_DISCOVERY_LOG.md](file:///home/ubuntu/projects/marketing-agency/docs/04_DISCOVERY_LOG.md) | سجل التجربة والخطأ والاكتشافات الحقيقية من السوق والتشغيل التقني. | بعد كل تجربة أو دفعة جمع/تشخيص حقيقية. |
 | [05_SERVICE_CATALOG_AND_LADDER.md](file:///home/ubuntu/projects/marketing-agency/docs/05_SERVICE_CATALOG_AND_LADDER.md) | تفكيك الخدمات إلى 20 مهمة ذرية، نسب الأتمتة، المجهود البشري، وسُلّم الباقات المتدرج (تمهيد المرحلة 3). | عند معايرة وقت التنفيذ الفعلي أو تسعير باقة بعد التجربة. |
+| [06_AGENCY_OPERATIONS_AND_ECONOMICS.md](file:///home/ubuntu/projects/marketing-agency/docs/06_AGENCY_OPERATIONS_AND_ECONOMICS.md) | خريطة المسؤوليات الـ 24 حسب مراحل العمليات، مصفوفة تقييم المستويات (`L0–L3`)، مقارنة السيناريو القياسي بالمتكيف، أنظمة المحاسبة، والتكاليف. | عند تغيّر هيكل الفريق أو معاملات المحاسبة أو الانتقال لمرحلة نمو جديدة. |
 
 ## أكاديمية المعرفة التأسيسية (`docs/academy/`)
 المرجع العلمي والعملي الموحّد للفريق (مستقل عن أي أداة):
